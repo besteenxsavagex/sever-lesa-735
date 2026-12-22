@@ -100,3 +100,6 @@ h1 em, h1 span, [class*="heading"] em, [class*="title"] em, [class*="heading"] s
   object-fit: cover;
   width: 100%;}
 .catalog-card .card__image-wrap, .product-card .card__image-wrap, .catalog-item .card__image-wrap{overflow: hidden;}
+
+/* fix: Заголовок «с доставкой на объект» набран оранжевым на белом  */
+.hero__title-accent, .hero__subtitle-accent, .hero h1 span, .hero h2 span, .section-title span, .title-accent, .accent-text, .text-accent, .heading-accent, h1 .accent, h2 .accent{color: #b35c00;}
