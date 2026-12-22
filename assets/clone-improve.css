@@ -103,3 +103,13 @@ h1 em, h1 span, [class*="heading"] em, [class*="title"] em, [class*="heading"] s
 
 /* fix: Заголовок «с доставкой на объект» набран оранжевым на белом  */
 .hero__title-accent, .hero__subtitle-accent, .hero h1 span, .hero h2 span, .section-title span, .title-accent, .accent-text, .text-accent, .heading-accent, h1 .accent, h2 .accent{color: #b35c00;}
+
+/* fix: Заголовок «с доставкой на объект» набран оранжевым на белом  */
+[class*="heading"] [style*="color"], [class*="title"] span[style*="color"], [class*="hero"] span[style*="color"], [class*="subtitle"] span[style*="color"], h1 span, h2 span{color: #c45e00;}
+
+/* fix: Тёмный CTA-блок внизу: форма справа обрезана на десктопе, че */
+.cta-form, .cta__form, .form-cta, .cta-section .form, .cta-block .form, .cta-section form, .cta-block form{max-width: 100%;
+  overflow: visible;
+  box-sizing: border-box;}
+.cta-section input[type="checkbox"] + label, .cta-block input[type="checkbox"] + label, .cta-section .checkbox-label, .cta-block .checkbox-label, .cta-section .form-agreement, .cta-block .form-agreement, .cta-section .form__consent, .cta-block .form__consent, .cta-section .form label, .cta-block .form label{color: #ffffff;}
+.cta-section input[type="checkbox"], .cta-block input[type="checkbox"]{outline: 2px solid #ffffff;}
