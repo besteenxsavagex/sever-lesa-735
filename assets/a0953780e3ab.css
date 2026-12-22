@@ -2,13 +2,13 @@
 @font-face{font-family:"Manrope";font-style:normal;font-weight:400 800;font-display:swap;src:url(ffa7ac6ad7d6.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 /* Sever-Lesa — светлая тема с элементами фирменного стиля ГК «Северянин»:
-   оранжевый #FF6B00 (кнопки rentasnab.ru), оранжевый логотипа #ED742E, чёрный #141519,
+   оранжевый #e96200 (кнопки rentasnab.ru), оранжевый логотипа #ED742E, чёрный #141519,
    полоса 62/38 оранжевый/чёрный и чёрные шапки таблиц из КП, Manrope. */
 :root{
   --bg:#f3f4f6; --surface:#fff; --paper:#f3f4f6; --tint:#fff1e2;
   --ink:#141519; --ink-2:#33363d; --text:#33363d; --muted:#656a73;
   --line:#e1e3e7; --line-2:#cfd2d8;
-  --accent:#FF6B00; --accent-h:#ff7f1f; --accent-d:#a84f00; --brand:#ED742E;
+  --accent:#e96200; --accent-h:#ff7f1f; --accent-d:#a84f00; --brand:#ED742E;
   --dark:#141519; --dark-2:#1e2025;
   --ok:#2f7d4f; --err:#b3261e;
   --r:12px; --r-s:10px;
@@ -137,7 +137,7 @@ p{margin:0;text-wrap:pretty}
 .field label i{color:var(--err);font-style:normal}
 .field input,.field textarea,.field select{width:100%;min-height:48px;border:1px solid var(--line-2);border-radius:var(--r-s);padding:10px 14px;font:500 15px "Manrope",sans-serif;color:var(--ink);background:#fff}
 .field textarea{min-height:100px;resize:vertical}
-.field input:focus,.field textarea:focus,.field select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,107,0,.18)}
+.field input:focus,.field textarea:focus,.field select:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px rgba(233,98,0,.18)}
 .field.bad input,.field.bad textarea{border-color:var(--err)}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted)}
 .agree input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--accent)}

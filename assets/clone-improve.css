@@ -7,81 +7,43 @@ img{max-width:100%;height:auto}
 @media (max-width:800px){.clone-3d{min-height:60vh;margin:16px 8px}.clone-3d__text{padding:18px}}
 
 /* designer */
-.header__top, .footer__bottom{font-size: 13px;
-  color: #6b7280;}
-.hero__title{font-size: 42px;
-  line-height: 1.2;
-  letter-spacing: -0.5px;
-  margin-bottom: 24px;}
-.hero__subtitle{font-size: 16px;
-  line-height: 1.6;
-  color: #4b5563;
-  margin-bottom: 32px;}
-.btn{border-radius: 6px;
-  font-weight: 500;
-  transition: background-color 0.2s ease;}
-.card{border-radius: 12px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-  border: 1px solid #e5e7eb;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;}
-.card:hover{transform: translateY(-2px);
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);}
-.card__title{font-size: 18px;
-  line-height: 1.4;
-  margin: 12px 0 8px;}
-.card__text{font-size: 14px;
-  line-height: 1.5;
-  color: #6b7280;}
-.table-wrapper{width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  border-radius: 8px;
-  border: 1px solid #e5e7eb;}
-.table{width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;}
-.table th, .table td{padding: 12px 16px;
-  text-align: left;
-  border-bottom: 1px solid #e5e7eb;}
-.table tbody tr:nth-child(even){background-color: #f9fafb;}
-img{max-width: 100%;
+.catalog-card, .step-card, .form-card, .footer-form-card{border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f0f0f0;}
+.catalog-card__image, .hero__image{max-width: 100%;
   height: auto;
   display: block;}
+.btn{border-radius: 8px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;}
+.hero__title{line-height: 1.15;
+  letter-spacing: -0.02em;}
+.hero__subtitle, .section__description{line-height: 1.6;
+  color: #4a4a4a;}
+.features-list__item{line-height: 1.5;
+  margin-bottom: 12px;}
+.input-field{border-radius: 8px;
+  border: 1px solid #d1d5db;
+  padding: 12px 16px;
+  font-size: 16px;}
+.input-field:focus{border-color: #e96200;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(233, 98, 0, 0.1);}
 @media (max-width: 768px){
-.hero__title{font-size: 32px;}
-.card{margin-bottom: 16px;}
+.catalog-grid{grid-template-columns: 1fr;
+    gap: 24px;}
+.hero__container{padding: 40px 0;}
+.footer-form-card{margin-top: 32px;}
 }
 
-/* fix: Тёмный текст на тёмном фоне, не читается (7 мест): «Рассчита */
-a.btn.btn-accent.cta, a.ph.num, button.cb{background-color: #c45500;}
-
-/* fix: Блок «Как мы работаем» — четыре шага в ряд с минимальным тек */
-.how-steps .step, .how-steps__item, .steps__item, [class*="how"] [class*="step"]{padding: 2rem 1.5rem;
-  text-align: center;
-  border-radius: 12px;
-  background: #f7f8fc;
-  transition: box-shadow 0.3s ease;}
-.how-steps .step:hover, .steps__item:hover{box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);}
-.how-steps .step::before, .steps__item::before{display: block;
-  width: 64px;
-  height: 64px;
-  margin: 0 auto 1.2rem;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent, #4a6cf7), var(--accent-dark, #2b4acb));
-  opacity: 0.9;}
-.how-steps .step h3, .how-steps .step h4, .steps__item h3, .steps__item h4{margin-bottom: 0.6rem;
-  font-size: 1.15rem;
-  font-weight: 700;}
-.how-steps .step p, .steps__item p{font-size: 0.95rem;
-  line-height: 1.55;
-  color: #555;}
-
-/* fix: В блоке «Ассортимент» карточки товаров видны только частично */
-.assortment .wrap, .catalog .wrap, .products .wrap{overflow: visible;}
-.assortment .wrap, .catalog .wrap, .products .wrap{padding-bottom: 2rem;}
-.assortment .sec-h + div, .catalog .sec-h + div, .products .sec-h + div{max-height: none;
-  overflow: visible;}
-.assortment [class*="card"], .catalog [class*="card"], .products [class*="card"]{margin-bottom: 1.5rem;}
+/* fix: Отсутствует мобильная версия в предоставленных кадрах — нево */
+.catalog, .catalog__grid, .catalog__list, .product-card, .form, .form__row, .form__field, input[type="text"], input[type="email"], input[type="tel"], textarea, select, button[type="submit"]{max-width: 100%;
+  box-sizing: border-box;}
+img{max-width: 100%;
+  height: auto;}
+table{max-width: 100%;
+  overflow-x: auto;
+  display: block;}
 
 /* fix: Заголовок «с доставкой на объект» набран оранжевым на белом  */
-.hero__subtitle span, .hero__lead span, .section-title span, h1 span, h2 span{color: #C45E00;}
+[class*="delivery"], [class*="subtitle"], [class*="sub-title"], [class*="heading"] span, [class*="accent"], [class*="highlight"], h1 span, h2 span, h3 span{color: #622e00;}
