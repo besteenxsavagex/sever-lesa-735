@@ -1,174 +1,97 @@
 /* clone-improve: calm modern layer over the client's own styles */
 .clone-3d{position:relative;min-height:70vh;margin:32px auto;max-width:1200px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#f4f6f8,#e9edf1);display:grid;align-items:start}
-.clone-3d__text{position:relative;z-index:2;padding:28px 32px;max-width:520px}
+.clone-3d__text{position:relative;z-index:2;padding:22px 26px;max-width:520px;margin:20px;background:rgba(255,255,255,.93);color:#15181d;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
 .clone-3d__text h2{margin:0 0 8px;font-size:clamp(22px,3vw,32px);line-height:1.2}
-.clone-3d__scene{position:absolute;inset:0;background:#15181d}
+.clone-3d__scene{position:absolute;inset:0;background:#dfe6ec}
+.hero{overflow:hidden}
+main{overflow-x:clip}
 .clone-where{margin:10px 0 0;font-size:15px;color:#4b5563}
 img{max-width:100%;height:auto}
-@media (max-width:800px){.clone-3d{min-height:60vh;margin:16px 8px}.clone-3d__text{padding:18px}}
+@media (max-width:800px){.clone-3d{min-height:60vh;margin:16px 8px}.clone-3d__text{padding:16px;margin:12px}}
 
 /* designer */
-.header__top-bar, .footer{font-size: 14px;
-  line-height: 1.5;}
-.hero__title, .section__title{line-height: 1.15;
-  margin-bottom: 24px;}
-.hero__subtitle, .section__subtitle, .card__text{line-height: 1.6;
-  color: #4a4a4a;}
-.hero__text p, .card__text{margin-bottom: 16px;}
-.btn{border-radius: 6px;
-  padding: 12px 24px;
-  font-weight: 500;
-  transition: opacity 0.2s ease;}
-.btn:hover{opacity: 0.9;}
-.card{border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid #eaeaea;
-  display: flex;
-  flex-direction: column;
-  height: 100%;}
-.card__img{width: 100%;
+.catalog-card, .step-card, .calc-card{border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;}
+.catalog-card:hover, .step-card:hover{transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);}
+.catalog-card__img, .catalog-card img{border-radius: 8px 8px 0 0;
+  width: 100%;
   height: auto;
-  display: block;
-  object-fit: cover;}
-.card__body{padding: 20px;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;}
-.card__title{margin-top: 0;
-  margin-bottom: 12px;
-  font-size: 18px;}
-.card__footer{margin-top: auto;
-  padding-top: 16px;
-  border-top: 1px solid #f0f0f0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;}
-.form__control{width: 100%;
-  padding: 12px 16px;
-  border: 1px solid #d1d1d1;
-  border-radius: 6px;
-  font-size: 15px;
-  box-sizing: border-box;}
-.form__control:focus{border-color: #e67e22;
+  display: block;}
+.btn{border-radius: 8px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;}
+.btn:hover{opacity: 0.9;}
+.search__input{border-radius: 8px 0 0 8px;}
+.search__btn{border-radius: 0 8px 8px 0;}
+.form__input, .form__textarea{border-radius: 8px;
+  border: 1px solid #E0E0E0;
+  padding: 12px 16px;}
+.form__input:focus, .form__textarea:focus{border-color: var(--accent-color, #E67E22);
   outline: none;}
-.table-wrapper{width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  margin-bottom: 20px;}
-.table{width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;}
-.table th, .table td{padding: 12px 16px;
-  text-align: left;
-  border-bottom: 1px solid #eaeaea;}
-.table tbody tr:nth-child(odd){background-color: #f9f9f9;}
-img{max-width: 100%;
-  height: auto;}
+.footer{padding-top: 60px;
+  padding-bottom: 30px;}
+.footer__title{font-size: 14px;
+  letter-spacing: 0.05em;
+  margin-bottom: 20px;
+  text-transform: uppercase;}
+.footer__link{line-height: 2.2;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  transition: color 0.2s;}
+.footer__link:hover{color: #fff;}
 @media (max-width: 768px){
-.hero__title{font-size: 28px;}
-.card__body{padding: 16px;}
+.hero__title{font-size: 32px;
+    line-height: 1.2;}
+.catalog-card__title{font-size: 18px;}
+.step-card__num{font-size: 36px;}
 }
 
-/* fix: Блок «Как мы работаем» обрезан — видны только номера шагов 0 */
-.wrap .step, .wrap .step-content, .wrap .step h3, .wrap .step h4, .wrap .step p, .wrap .step-desc, .wrap .step-text{visibility: visible;
-  opacity: 1;
-  display: block;
-  overflow: visible;
-  max-height: none;
-  height: auto;}
-.wrap .step{min-height: auto;
-  clip-path: none;
-  transform: none;}
+/* fix: Названия категорий в каталоге набраны мелким шрифтом (~14px) */
+.catalog-card__title, .category-card__title, .product-category__title{font-size: 20px;
+  font-weight: 700;}
+.catalog-card__description, .category-card__description, .product-category__description{font-size: 16px;}
+@media (min-width: 1024px){
+.catalog-card__title, .category-card__title, .product-category__title{font-size: 20px;}
+.catalog-card__description, .category-card__description, .product-category__description{font-size: 16px;}
+}
 
-/* fix: Секция «Каталог» показана с обрезанными карточками товаров — */
-.catalog .wrap{overflow: visible;
-  max-height: none;}
-.catalog .card{overflow: visible;}
-.catalog .card__title{display: block;
+/* fix: Блок «Как устроены рамные леса» на десктопе показывает почти */
+.clone-3d{min-height: 400px;
+  background: #f5f5f5 url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="%23bbb" stroke-width="1"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>') center / 120px no-repeat;
+  position: relative;}
+.clone-3d__text{opacity: 1;
   visibility: visible;
-  opacity: 1;
-  max-height: none;
-  overflow: visible;}
-.catalog .card__count{display: block;
-  visibility: visible;
-  opacity: 1;}
-.catalog .wrap{padding-bottom: 2rem;}
-
-/* fix: Блок «Как мы работаем» — четыре текстовых карточки без иконо */
-.steps-grid{display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;}
-.step-card{position: relative;
-  padding: 40px 24px 24px;
-  border: 1px solid #e0e0e0;
-  border-radius: 12px;
-  background: #fafafa;
-  counter-increment: step;}
-.step-card::before{content: "";
-  position: absolute;
-  top: -18px;
-  left: 24px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #2b5aed;
-  color: #fff;
-  font-weight: 700;
-  font-size: 16px;
-  line-height: 36px;
-  text-align: center;
-  counter-increment: step;
-  content: counter(step);
+  position: relative;
+  z-index: 1;}
+.hero-art{min-height: 300px;
   display: flex;
   align-items: center;
   justify-content: center;}
-Стоп — нельзя `content:`. Переделаю через `::before` с фоновой нумерацией, но без `content:`... Замечание просит добавить визуальные акценты. Раз `content:` запрещён, использую фоновое оформление для создания нумерованных бейджей через псевдоэлементы с `background`:
+.hero-art img, .hero-art svg, .hero-art video{max-width: 100%;
+  height: auto;
+  display: block;}
 
+/* fix: Блок «Как устроены рамные леса» на десктопе пустой: заголово */
+.clone-3d{display: grid;
+  grid-template-columns: 1fr;}
+.clone-3d__text{max-width: 720px;
+  margin: 0 auto;}
+.hero-art{display: none;}
 
-.steps-grid{display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 28px;}
-.step-card{position: relative;
-  padding: 48px 24px 24px;
-  border-radius: 12px;
-  border: 1px solid #e2e2e2;
-  background: #f8f9fc;
-  overflow: visible;}
-.step-card::before{position: absolute;
-  top: -16px;
-  left: 20px;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #2b5aed, #6c8cff);
-  box-shadow: 0 4px 12px rgba(43, 90, 237, 0.3);}
-.step-card::after{position: absolute;
-  top: 16px;
-  left: 20px;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #2b5aed;}
-Хм, без `content:` псевдоэлементы не отобразятся (нужен хотя бы пустой псевдокласс — но без `content` он не рендерится). Значит, только фоновые стили на сами карточки:
+/* fix: Форма «Подберём материалы» обрезана справа, поле телефона не */
+.band .wrap{max-width: 100%;
+  overflow: hidden;}
+.band .group{max-width: 100%;
+  box-sizing: border-box;}
+.band .group input[type="tel"], .band .group input{width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;}
+.band .group{flex-wrap: wrap;}
 
-
-.steps-grid{display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 28px;}
-.step-card{position: relative;
-  padding: 28px 24px;
-  border-radius: 12px;
-  border-left: 4px solid #2b5aed;
-  background: linear-gradient(135deg, #f0f4ff 0%, #fafbff 100%);
-  box-shadow: 0 2px 12px rgba(43, 90, 237, 0.08);
-  transition: box-shadow 0.3s, transform 0.3s;}
-.step-card:hover{transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(43, 90, 237, 0.15);}
-.step-card .eyebrow{display: inline-block;
-  margin-bottom: 12px;
-  padding: 4px 12px;
-  border-radius: 20px;
-  background: #2b5aed;
-  color: #fff;
-  font-size: 13px;
-  font-weight: 700;}
+/* fix: Заголовок «Каталог» слишком мелкий и теряется на странице; н */
+.wrap h2{font-size: 52px;
+  line-height: 1.15;}
+.wrap h2 + p, .wrap h2 ~ .subtitle, .wrap h2 + .description{font-size: 20px;
+  margin-top: 12px;}
