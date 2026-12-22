@@ -94,27 +94,9 @@ h1 em, h1 span, [class*="heading"] em, [class*="title"] em, [class*="heading"] s
 .form-popup .btn.btn-accent{background: #d4680a;
   color: #ffffff;}
 
-/* fix: Блок «Как мы работаем» — четыре одинаковые белые карточки на */
-.sec-h{background: #f3f4f6;
-  padding: 60px 0;}
-.sec-h .wrap .card, .sec-h .wrap > div{background: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);}
-.sec-h .eyebrow{font-size: 3rem;
-  font-weight: 800;
-  color: #bfc5ce;
-  display: block;
-  margin-bottom: 12px;}
-.sec-h .wrap{display: flex;
-  gap: 24px;}
-.sec-h .wrap > div{flex: 1;
-  position: relative;}
-.sec-h .wrap > div:not(:last-child)::after{content: "";
-  position: absolute;
-  top: 50%;
-  right: -16px;
-  width: 8px;
-  height: 8px;
-  border-top: 2px solid #bfc5ce;
-  border-right: 2px solid #bfc5ce;
-  transform: translateY(-50%) rotate(45deg);}
+
+/* fix: Карточки каталога на десктопе имеют разную высоту изображени */
+.catalog-card__image, .product-card__image, .card__image, .catalog-item__image, .product-card img, .catalog-card img{aspect-ratio: 4 / 3;
+  object-fit: cover;
+  width: 100%;}
+.catalog-card .card__image-wrap, .product-card .card__image-wrap, .catalog-item .card__image-wrap{overflow: hidden;}
