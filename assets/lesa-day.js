@@ -181,7 +181,7 @@ window.LESA = (where, opt = {}) => {
   if (opt.day) {
     gl.toneMappingExposure = 1.0;
     scene.fog = new T.Fog('#dfe6ec', 40, 130);
-    sky.material = new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, vertexShader: 'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 p;void main(){float y=max(p.y,0.);gl_FragColor=vec4(mix(vec3(.88,.91,.94),vec3(.47,.66,.86),smoothstep(0.,.6,y)),1.);}' });
+    sky.material = new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, uniforms: { t: { value: 0 } }, vertexShader: 'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 p;void main(){float y=max(p.y,0.);gl_FragColor=vec4(mix(vec3(.88,.91,.94),vec3(.47,.66,.86),smoothstep(0.,.6,y)),1.);}' });
     const plaster = paper(1024, 1024, g => { g.fillStyle = '#d9d2c5'; g.fillRect(0, 0, 1024, 1024); for (let k = 0; k < 2600; k++) { const v = 196 + rnd() * 30; g.fillStyle = `rgba(${v},${v - 6},${v - 16},.35)`; g.fillRect(rnd() * 1024, rnd() * 1024, 3, 3); } for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { const x = c * 256 + 62, y = r * 256 + 52; g.fillStyle = '#f4f1ea'; g.fillRect(x - 8, y - 8, 148, 166); g.fillStyle = '#5d7387'; g.fillRect(x + 4, y + 4, 124, 142); g.fillStyle = '#f4f1ea'; g.fillRect(x + 62, y, 8, 150); g.fillRect(x, y + 60, 132, 7); } });
     plaster.wrapS = plaster.wrapT = T.RepeatWrapping; plaster.repeat.set(wallW / 12, wallH / 12);
     wall.material = new T.MeshStandardMaterial({ map: plaster, roughness: 0.9 });

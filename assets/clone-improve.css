@@ -10,88 +10,84 @@ img{max-width:100%;height:auto}
 @media (max-width:800px){.clone-3d{min-height:60vh;margin:16px 8px}.clone-3d__text{padding:16px;margin:12px}}
 
 /* designer */
-.catalog-card, .step-card, .calc-card{border-radius: 12px;
+.catalog-card, .step-card, .form-card{border-radius: 12px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;}
-.catalog-card:hover, .step-card:hover{transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);}
-.catalog-card__img, .catalog-card img{border-radius: 8px 8px 0 0;
-  width: 100%;
-  height: auto;
-  display: block;}
+  transition: box-shadow 0.3s ease;}
+.catalog-card:hover, .step-card:hover{box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);}
+.catalog-card__image{border-radius: 8px;
+  margin-bottom: 16px;}
+.catalog-card__title{font-size: 1.25rem;
+  line-height: 1.4;
+  margin-bottom: 8px;}
+.catalog-card__desc{font-size: 0.95rem;
+  line-height: 1.5;
+  color: #555;
+  margin-bottom: 16px;}
 .btn{border-radius: 8px;
   font-weight: 500;
-  transition: background-color 0.2s ease;}
+  transition: opacity 0.2s ease;}
 .btn:hover{opacity: 0.9;}
-.search__input{border-radius: 8px 0 0 8px;}
-.search__btn{border-radius: 0 8px 8px 0;}
-.form__input, .form__textarea{border-radius: 8px;
-  border: 1px solid #E0E0E0;
-  padding: 12px 16px;}
-.form__input:focus, .form__textarea:focus{border-color: var(--accent-color, #E67E22);
+.form-card{padding: 32px;}
+.form-card__input{border-radius: 8px;
+  border: 1px solid #ddd;
+  padding: 12px 16px;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;}
+.form-card__input:focus{border-color: #e67e22;
   outline: none;}
-.footer{padding-top: 60px;
-  padding-bottom: 30px;}
-.footer__title{font-size: 14px;
-  letter-spacing: 0.05em;
-  margin-bottom: 20px;
-  text-transform: uppercase;}
-.footer__link{line-height: 2.2;
-  color: rgba(255, 255, 255, 0.7);
-  text-decoration: none;
-  transition: color 0.2s;}
-.footer__link:hover{color: #fff;}
+.step-card__number{font-size: 2.5rem;
+  font-weight: 700;
+  color: #e67e22;
+  margin-bottom: 12px;
+  line-height: 1;}
+.step-card__title{font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 8px;}
+.step-card__text{font-size: 0.95rem;
+  line-height: 1.5;
+  color: #666;}
 @media (max-width: 768px){
-.hero__title{font-size: 32px;
-    line-height: 1.2;}
-.catalog-card__title{font-size: 18px;}
-.step-card__num{font-size: 36px;}
+.form-card{padding: 24px;}
+.catalog-card__image{margin-bottom: 12px;}
 }
 
-/* fix: Названия категорий в каталоге набраны мелким шрифтом (~14px) */
-.catalog-card__title, .category-card__title, .product-category__title{font-size: 20px;
+/* fix: Заголовок «с доставкой на объект» выделен оранжевым, но оран */
+.hero__title-accent, .hero__title span, .hero__title em, .hero__title strong, .title__accent, .section-title span, .section-title em, h1 span, h2 span, .heading-accent, .text--accent, .color-accent{color: #C45E00;}
+
+/* fix: Поиск в шапке слишком узкий на десктопе, placeholder обрезае */
+@media (min-width: 992px){
+.header input[type="search"], .header input[type="text"], .header-search input, .search-input, .header__search input{min-width: 340px;
+    width: 340px;}
+}
+Если у поля поиска есть обёртка с фиксированной шириной, может понадобиться дополнительно:
+
+
+@media (min-width: 992px){.header-search,
+  .search-form,
+  .header__search {
+    min-width: 340px;
+    flex-shrink: 0;}
+
+/* fix: На десктопе карточки каталога в 4 колонки — названия категор */
+.catalog-grid, .products-grid, .product-grid, .card-grid{grid-template-columns: repeat(3, 1fr);}
+@media (min-width: 1200px){
+.catalog-grid, .products-grid, .product-grid, .card-grid{grid-template-columns: repeat(3, 1fr);
+    gap: 24px;}
+}
+
+/* fix: Текстовый блок слева перегружен и визуально сливается с фоно */
+.hero__text p, .hero__text li, .hero__description p{margin-bottom: 1.2em;
+  line-height: 1.7;}
+.hero__text h1, .hero__text h2, .hero__title{font-size: 2.8rem;
+  margin-bottom: 0.8em;
   font-weight: 700;}
-.catalog-card__description, .category-card__description, .product-category__description{font-size: 16px;}
-@media (min-width: 1024px){
-.catalog-card__title, .category-card__title, .product-category__title{font-size: 20px;}
-.catalog-card__description, .category-card__description, .product-category__description{font-size: 16px;}
-}
-
-/* fix: Блок «Как устроены рамные леса» на десктопе показывает почти */
-.clone-3d{min-height: 400px;
-  background: #f5f5f5 url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="%23bbb" stroke-width="1"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>') center / 120px no-repeat;
-  position: relative;}
-.clone-3d__text{opacity: 1;
-  visibility: visible;
-  position: relative;
-  z-index: 1;}
-.hero-art{min-height: 300px;
-  display: flex;
-  align-items: center;
-  justify-content: center;}
-.hero-art img, .hero-art svg, .hero-art video{max-width: 100%;
-  height: auto;
-  display: block;}
-
-/* fix: Блок «Как устроены рамные леса» на десктопе пустой: заголово */
-.clone-3d{display: grid;
-  grid-template-columns: 1fr;}
-.clone-3d__text{max-width: 720px;
-  margin: 0 auto;}
-.hero-art{display: none;}
-
-/* fix: Форма «Подберём материалы» обрезана справа, поле телефона не */
-.band .wrap{max-width: 100%;
-  overflow: hidden;}
-.band .group{max-width: 100%;
-  box-sizing: border-box;}
-.band .group input[type="tel"], .band .group input{width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;}
-.band .group{flex-wrap: wrap;}
-
-/* fix: Заголовок «Каталог» слишком мелкий и теряется на странице; н */
-.wrap h2{font-size: 52px;
-  line-height: 1.15;}
-.wrap h2 + p, .wrap h2 ~ .subtitle, .wrap h2 + .description{font-size: 20px;
-  margin-top: 12px;}
+.hero__text ul li, .hero__list li, .hero__features li{position: relative;
+  padding-left: 1.8em;}
+.hero__text ul li::before, .hero__list li::before, .hero__features li::before{content: "●";
+  position: absolute;
+  left: 0;
+  color: inherit;
+  opacity: 0.6;}
+.hero__text p, .hero__description p{opacity: 0.85;}
+.hero__text h1, .hero__text h2, .hero__title{opacity: 1;}
