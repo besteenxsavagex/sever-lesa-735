@@ -253,7 +253,10 @@ window.LESA = (where, opt = {}) => {
     for (const m of marks) { const v = m.v.clone().project(cam), on = p > 0.94 && Math.abs(v.x) < 0.96 && Math.abs(v.y) < 0.9; m.e.style.opacity = on ? 1 : 0; if (on) m.e.style.transform = `translate(${(v.x + 1) / 2 * holder.clientWidth}px,${(1 - v.y) / 2 * holder.clientHeight}px) translate(-50%,-50%)`; }
     if (!calm) requestAnimationFrame(tick);
   }
-  requestAnimationFrame(tick);
+  // Shaders compile and buffers upload before the first visible frame: compiled in the background where the GPU allows it,
+  // then one frame is drawn while the canvas is still transparent, so the first scroll only moves the camera.
+  const first = () => { place(p); try { gl.render(scene, cam); } catch {} requestAnimationFrame(tick); };
+  if (gl.compileAsync) gl.compileAsync(scene, cam).then(first, first); else { try { gl.compile(scene, cam); } catch {} first(); }
   if (calm) new ResizeObserver(() => requestAnimationFrame(tick)).observe(holder);
   return { set: v => { goal = v; } };
 };
@@ -263,9 +266,12 @@ window.LESA = (where, opt = {}) => {
   window.LESA = (where, opt) => {
     const small = innerWidth < 800;
     let on = false;
-    const go = () => { if (on) return; on = true; ['scroll', 'pointerdown', 'pointermove', 'keydown'].forEach(e => removeEventListener(e, go)); build(where, opt); const c = document.querySelector(where + ' canvas'); if (c) { c.style.opacity = 0; c.style.transition = 'opacity .8s'; requestAnimationFrame(() => requestAnimationFrame(() => { c.style.opacity = 1; })); } };
-    ['scroll', 'pointerdown', 'pointermove', 'keydown'].forEach(e => addEventListener(e, go, { passive: true }));
-    const later = () => setTimeout(go, small ? 6000 : 2500);
+    const go = () => { if (on) return; on = true; clearTimeout(timer); ['scroll', 'pointerdown', 'pointermove', 'keydown'].forEach(e => removeEventListener(e, go)); build(where, opt); const c = document.querySelector(where + ' canvas'); if (c) { c.style.opacity = 0; c.style.transition = 'opacity .8s'; requestAnimationFrame(() => requestAnimationFrame(() => { c.style.opacity = 1; })); } };
+    // The scene is built while the page stands still, never inside a scroll: a scroll or touch only asks for it at the next idle moment.
+    const idle = (ms) => 'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: ms }) : setTimeout(go, Math.min(ms, 200));
+    let timer = 0; const soon = () => idle(300);
+    ['scroll', 'pointerdown', 'pointermove', 'keydown'].forEach(e => addEventListener(e, soon, { passive: true, once: true }));
+    const later = () => { timer = setTimeout(() => idle(1000), small ? 2500 : 600); };
     document.readyState === 'complete' ? later() : addEventListener('load', later);
   };
 }
