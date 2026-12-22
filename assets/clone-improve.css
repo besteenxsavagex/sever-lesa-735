@@ -5,3 +5,83 @@
 .clone-3d__scene{position:absolute;inset:0}
 img{max-width:100%;height:auto}
 @media (max-width:800px){.clone-3d{min-height:60vh;margin:16px 8px}.clone-3d__text{padding:18px}}
+
+/* designer */
+.header-top, .header-main, .search-bar{max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;}
+.hero, .calc, .catalog, .steps, .footer-cta{padding-top: 60px;
+  padding-bottom: 60px;}
+.hero-title, .section-title{line-height: 1.2;
+  margin-bottom: 20px;}
+.hero-text, .card-desc{line-height: 1.6;
+  color: #4a4a4a;}
+.btn{border-radius: 6px;
+  padding: 12px 24px;
+  font-weight: 500;
+  transition: opacity 0.2s;}
+.btn:hover{opacity: 0.9;}
+.card{border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #eaeaea;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);}
+.card-img{width: 100%;
+  height: auto;
+  display: block;}
+.table-wrap{width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 20px;}
+.spec-table{width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;}
+.spec-table tr:nth-child(even){background-color: #f8f9fa;}
+.spec-table td, .spec-table th{padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+  text-align: left;}
+.form-input, .form-textarea{width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #d1d1d1;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-family: inherit;}
+.form-group{margin-bottom: 16px;}
+@media (max-width: 768px){
+.header-main{flex-wrap: wrap;}
+.hero-title{font-size: 28px;}
+.grid-2, .grid-3, .grid-4{grid-template-columns: 1fr;
+    gap: 20px;}
+.footer-cols{display: flex;
+    flex-direction: column;
+    gap: 30px;}
+}
+
+/* fix: Тёмный текст на тёмном фоне, не читается (7 мест): «Рассчита */
+a.ph.num, button.cb, a.btn.btn-accent.cta, div.wrap, a.logo, nav.nav, span.t, form.search{color: #e0e0e0;}
+a.btn.btn-accent.cta{background-color: #1a6eaa;
+  color: #ffffff;}
+a.ph.num:hover, a.btn.btn-accent.cta:hover{color: #ffffff;}
+nav.nav a, nav.nav span{color: #d0d0d0;}
+form.search input{color: #e0e0e0;
+  background-color: #2a2a2a;}
+form.search button, button.cb{color: #e0e0e0;}
+a.logo{color: #ffffff;}
+
+/* fix: Тёмный текст на тёмном фоне, не читается (14 мест): «Каталог */
+.wrap a.logo, nav.nav a, nav.nav span{color: #e0e0e0;}
+nav.nav a:hover{color: #ffffff;}
+
+/* fix: Блок «Как мы работаем» обрезан — видны только номера шагов 0 */
+.sec-h .eyebrow, .steps .step-title, .steps .step-desc, .steps h3, .steps h4, .steps p, .steps span, [class*="step"] h3, [class*="step"] p, [class*="step"] span{opacity: 1;
+  visibility: visible;
+  transform: none;}
+[class*="step"]{opacity: 1;
+  visibility: visible;}
+[class*="step"]{overflow: visible;}
+.steps{overflow: visible;}
+
+/* fix: Верхняя тёмная полоса с телефоном и бегущей строкой дублируе */
+.top-bar, .topbar, .top-line, .top-panel, .header-top, .header__top, .upper-header, .info-panel, .info-line, .phone-bar, .ticker, .marquee, .begushka, .running-line{display: none;}
+header, .header{padding-top: 0;
+  margin-top: 0;}
