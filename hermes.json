@@ -1,0 +1,96 @@
+{
+ "score": 74,
+ "remarks": [
+  {
+   "cost": 3.1,
+   "block": "page",
+   "kind": "style",
+   "what": "Тёмный текст на тёмном фоне, не читается (7 мест): «Рассчитать леса», «Каталог», «Найти»",
+   "fix": "цвет текста не ниже контраста 4.5 к фону; приглушённый — не темнее 70% светлоты основного"
+  },
+  {
+   "cost": 1.5,
+   "block": "hero",
+   "kind": "text",
+   "what": "На первом экране нет адреса или часов работы: местный клиент не понимает, куда и когда идти",
+   "fix": "одна строка под заголовком: район или адрес и часы"
+  },
+  {
+   "block": "hero",
+   "kind": "text",
+   "what": "Нет адреса или часов работы на первом экране, хотя бизнес локальный (Москва, склад в Мытищах)",
+   "fix": "Добавить адрес или график работы в hero-блок или под заголовком",
+   "cost": 1
+  },
+  {
+   "block": "products",
+   "kind": "image",
+   "what": "3D-рендеры товаров на белом фоне выглядят стерильно и не передают масштаб реальных объектов",
+   "fix": "Добавить реальные фото объектов использования или контекстные фоны",
+   "cost": 0.8
+  },
+  {
+   "block": "page",
+   "kind": "layout",
+   "what": "Форма поиска отправляет на /search/ — внешняя ссылка без обработки данных",
+   "fix": "Настроить локальную обработку поиска или перенаправить на внутреннюю страницу результатов",
+   "cost": 1.5
+  },
+  {
+   "block": "page",
+   "kind": "style",
+   "what": "Картинки без width/height вызывают сдвиг вёрстки при загрузке",
+   "fix": "Добавить атрибуты width и height для всех изображений",
+   "cost": 1.2
+  },
+  {
+   "block": "page",
+   "kind": "text",
+   "what": "Ссылки на privacy/index.html без rel=\"noopener noreferrer\" — проблема безопасности",
+   "fix": "Добавить rel=\"noopener noreferrer\" ко всем внешним ссылкам",
+   "cost": 0.8
+  },
+  {
+   "block": "page",
+   "kind": "layout",
+   "what": "Отсутствует CSP meta-тег для защиты от XSS-атак",
+   "fix": "Добавить <meta http-equiv=\"Content-Security-Policy\"> с базовыми правилами",
+   "cost": 1
+  },
+  {
+   "block": "page",
+   "kind": "layout",
+   "what": "CSP (<head>): добавь <meta http-equiv=\"Content-Security-Policy\"> с default-src 'self', object-src 'none', base-uri 'self' и только нужными CDN",
+   "fix": "",
+   "cost": 0.6
+  },
+  {
+   "block": "page",
+   "kind": "layout",
+   "what": "Ссылка в новой вкладке (a privacy/index.html): добавь rel=\"noopener noreferrer\"",
+   "fix": "",
+   "cost": 0.6
+  },
+  {
+   "block": "page",
+   "kind": "layout",
+   "what": "Форма уходит наружу (form.search → /search/): форма шлёт только на mailto, tel, wa.me или Telegram-бот владельца",
+   "fix": "",
+   "cost": 0.6
+  },
+  {
+   "block": "page",
+   "kind": "layout",
+   "what": "Форма без согласия (form.search): рядом с отправкой: согласие на обработку данных со ссылкой на политику",
+   "fix": "",
+   "cost": 0.6
+  },
+  {
+   "block": "page",
+   "kind": "layout",
+   "what": "Картинки без размеров (assets/22b66fb1b1ab.webp, assets/2e1b518da0b8.webp, assets/895832be87d0.webp): укажи width и height, чтобы вёрстка не прыгала",
+   "fix": "",
+   "cost": 0.6
+  }
+ ]
+}
