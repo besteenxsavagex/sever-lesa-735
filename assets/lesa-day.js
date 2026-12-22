@@ -225,7 +225,8 @@ window.LESA = (where, opt = {}) => {
   new ResizeObserver(size).observe(holder);
   size();
   const track = box.closest('[data-track]') || box;
-  const read = () => { const r = track.getBoundingClientRect(), run = Math.max(1, r.height - innerHeight); goal = calm ? 1 : Math.max(0, Math.min(1, -r.top / run)); };
+  // A tall track is a sticky scene: it builds while pinned. A short section has no pinned run, so it builds as it comes up the screen and stands finished once centred.
+  const read = () => { const r = track.getBoundingClientRect(), run = Math.max(1, r.height - innerHeight), k = r.height < innerHeight * 1.4 ? (innerHeight - r.top) / Math.max(1, (innerHeight + r.height) / 2) : -r.top / run; goal = calm ? 1 : Math.max(0, Math.min(1, k)); };
   addEventListener('scroll', read, { passive: true });
   read();
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });

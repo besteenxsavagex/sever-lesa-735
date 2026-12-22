@@ -10,84 +10,40 @@ img{max-width:100%;height:auto}
 @media (max-width:800px){.clone-3d{min-height:60vh;margin:16px 8px}.clone-3d__text{padding:16px;margin:12px}}
 
 /* designer */
-.catalog-card, .step-card, .form-card{border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-  transition: box-shadow 0.3s ease;}
-.catalog-card:hover, .step-card:hover{box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);}
-.catalog-card__image{border-radius: 8px;
-  margin-bottom: 16px;}
-.catalog-card__title{font-size: 1.25rem;
-  line-height: 1.4;
-  margin-bottom: 8px;}
-.catalog-card__desc{font-size: 0.95rem;
-  line-height: 1.5;
-  color: #555;
-  margin-bottom: 16px;}
-.btn{border-radius: 8px;
+.catalog-card, .calc-card, .step-card, .form-card{border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  overflow: hidden;}
+.catalog-card__image{width: 100%;
+  height: auto;
+  display: block;}
+.btn{border-radius: 4px;
   font-weight: 500;
-  transition: opacity 0.2s ease;}
-.btn:hover{opacity: 0.9;}
-.form-card{padding: 32px;}
-.form-card__input{border-radius: 8px;
-  border: 1px solid #ddd;
-  padding: 12px 16px;
-  font-size: 1rem;
-  width: 100%;
-  box-sizing: border-box;}
-.form-card__input:focus{border-color: #e67e22;
-  outline: none;}
-.step-card__number{font-size: 2.5rem;
-  font-weight: 700;
-  color: #e67e22;
-  margin-bottom: 12px;
-  line-height: 1;}
-.step-card__title{font-size: 1.1rem;
-  font-weight: 600;
-  margin-bottom: 8px;}
-.step-card__text{font-size: 0.95rem;
-  line-height: 1.5;
-  color: #666;}
+  transition: background-color 0.2s ease;}
+.input, .textarea{border-radius: 4px;
+  border: 1px solid #ccc;
+  padding: 10px 14px;
+  font-size: 15px;}
+.table{width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;}
+.table th, .table td{padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #eee;}
+.table tbody tr:nth-child(odd){background-color: #f9f9f9;}
+.table-wrapper{overflow-x: auto;
+  -webkit-overflow-scrolling: touch;}
 @media (max-width: 768px){
-.form-card{padding: 24px;}
-.catalog-card__image{margin-bottom: 12px;}
-}
-
-/* fix: Заголовок «с доставкой на объект» выделен оранжевым, но оран */
-.hero__title-accent, .hero__title span, .hero__title em, .hero__title strong, .title__accent, .section-title span, .section-title em, h1 span, h2 span, .heading-accent, .text--accent, .color-accent{color: #C45E00;}
-
-/* fix: Поиск в шапке слишком узкий на десктопе, placeholder обрезае */
-@media (min-width: 992px){
-.header input[type="search"], .header input[type="text"], .header-search input, .search-input, .header__search input{min-width: 340px;
-    width: 340px;}
-}
-Если у поля поиска есть обёртка с фиксированной шириной, может понадобиться дополнительно:
-
-
-@media (min-width: 992px){.header-search,
-  .search-form,
-  .header__search {
-    min-width: 340px;
-    flex-shrink: 0;}
-
-/* fix: На десктопе карточки каталога в 4 колонки — названия категор */
-.catalog-grid, .products-grid, .product-grid, .card-grid{grid-template-columns: repeat(3, 1fr);}
-@media (min-width: 1200px){
-.catalog-grid, .products-grid, .product-grid, .card-grid{grid-template-columns: repeat(3, 1fr);
+.hero-title{font-size: 28px;
+    line-height: 1.3;}
+.hero-subtitle{font-size: 16px;
+    line-height: 1.5;}
+.catalog-grid, .steps-grid{grid-template-columns: 1fr;
+    gap: 20px;}
+.footer-columns{grid-template-columns: 1fr;
     gap: 24px;}
 }
 
-/* fix: Текстовый блок слева перегружен и визуально сливается с фоно */
-.hero__text p, .hero__text li, .hero__description p{margin-bottom: 1.2em;
-  line-height: 1.7;}
-.hero__text h1, .hero__text h2, .hero__title{font-size: 2.8rem;
-  margin-bottom: 0.8em;
-  font-weight: 700;}
-.hero__text ul li, .hero__list li, .hero__features li{position: relative;
-  padding-left: 1.8em;}
-.hero__text ul li::before, .hero__list li::before, .hero__features li::before{content: "●";
-  position: absolute;
-  left: 0;
-  color: inherit;
-  opacity: 0.6;}
-.hero__text p, .hero__description p{opacity: 0.85;}
-.hero__text h1, .hero__text h2, .hero__title{opacity: 1;}
+/* fix: Подписи карточек и описания мелковаты на десктопе — заголовк */
+.card__title, .card-title, [class*="card"] h3, [class*="card"] h4, [class*="card"] h5{font-size: 17px;}
+.card__description, .card__text, .card-desc, [class*="card"] p, [class*="card"] span:not([class*="title"]):not([class*="badge"]):not([class*="tag"]){font-size: 14px;
+  line-height: 1.5;}
