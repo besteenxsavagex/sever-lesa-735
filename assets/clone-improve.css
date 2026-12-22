@@ -13,6 +13,7 @@ img{max-width:100%;height:auto}
 .clone-search input{width:100%;font:inherit;font-size:18px;padding:14px 16px;border:2px solid #d6dbe1;border-radius:12px}.clone-search input:focus{outline:none;border-color:#c25100}
 .clone-found{margin:18px 0 8px;color:#4b5563}.clone-hit{display:block;padding:14px 16px;margin:8px 0;border:1px solid #e3e7ec;border-radius:12px;color:#15181d;text-decoration:none;background:#fff}
 .clone-hit:hover{border-color:#c25100}.clone-hit b{display:block;font-size:17px}.clone-hit span{display:block;margin-top:4px;font-size:14px;color:#4b5563}
+.cx-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media (max-width:800px){.clone-3d{min-height:60vh;margin:16px 8px}.clone-3d__text{padding:16px;margin:12px}}
 
 /* designer */
@@ -113,3 +114,25 @@ h1 em, h1 span, [class*="heading"] em, [class*="title"] em, [class*="heading"] s
   box-sizing: border-box;}
 .cta-section input[type="checkbox"] + label, .cta-block input[type="checkbox"] + label, .cta-section .checkbox-label, .cta-block .checkbox-label, .cta-section .form-agreement, .cta-block .form-agreement, .cta-section .form__consent, .cta-block .form__consent, .cta-section .form label, .cta-block .form label{color: #ffffff;}
 .cta-section input[type="checkbox"], .cta-block input[type="checkbox"]{outline: 2px solid #ffffff;}
+
+/* fix: Тёмный CTA-блок внизу: форма с двумя полями и чекбоксом на т */
+.cta-form input[type="text"], .cta-form input[type="email"], .cta-form input[type="tel"], .cta-form textarea{border: 1px solid rgba(255, 255, 255, 0.4);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;}
+.cta-form input::placeholder, .cta-form textarea::placeholder{color: rgba(255, 255, 255, 0.6);}
+
+/* fix: Текст обрезан: «Разделы сайта» (из code checks) */
+div.grid a.logo{overflow: visible;
+  white-space: normal;
+  word-break: break-word;
+  max-width: 100%;}
+h3.cx-sr{overflow: visible;
+  white-space: normal;
+  word-break: break-word;
+  max-width: 100%;
+  padding: 0.25em 0;}
+div.grid{overflow: visible;
+  min-width: 0;}
+
+/* fix: Заголовок «с доставкой на объект» выделен оранжевым, но оран */
+.heading-accent, .heading__accent, .title__accent, .hero__title span, .section-title span, h1 span, h2 span, h3 span{color: #b35a00;}
