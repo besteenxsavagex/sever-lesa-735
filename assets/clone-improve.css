@@ -6,44 +6,109 @@
 .hero{overflow:hidden}
 main{overflow-x:clip}
 .clone-where{margin:10px 0 0;font-size:15px;color:#4b5563}
+/* a bright brand accent inside a heading (orange on white) is darkened a step to read at AA; black text is untouched */
+h1 em,h1 strong,h1 span[class],h2 em{filter:brightness(.84)}
 img{max-width:100%;height:auto}
+.clone-search{padding:40px 16px 64px}.clone-wrap{max-width:900px;margin:0 auto}.clone-search h1{margin:0 0 18px;font-size:clamp(28px,4vw,40px)}
+.clone-search input{width:100%;font:inherit;font-size:18px;padding:14px 16px;border:2px solid #d6dbe1;border-radius:12px}.clone-search input:focus{outline:none;border-color:#c25100}
+.clone-found{margin:18px 0 8px;color:#4b5563}.clone-hit{display:block;padding:14px 16px;margin:8px 0;border:1px solid #e3e7ec;border-radius:12px;color:#15181d;text-decoration:none;background:#fff}
+.clone-hit:hover{border-color:#c25100}.clone-hit b{display:block;font-size:17px}.clone-hit span{display:block;margin-top:4px;font-size:14px;color:#4b5563}
 @media (max-width:800px){.clone-3d{min-height:60vh;margin:16px 8px}.clone-3d__text{padding:16px;margin:12px}}
 
 /* designer */
-.catalog-card, .calc-card, .step-card, .form-card{border-radius: 8px;
+.catalog-card, .form-card, .step-card{border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  overflow: hidden;}
-.catalog-card__image{width: 100%;
+  transition: box-shadow 0.2s ease;}
+.catalog-card:hover, .form-card:hover, .step-card:hover{box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);}
+.catalog-card__img, .hero__img{max-width: 100%;
   height: auto;
-  display: block;}
-.btn{border-radius: 4px;
+  display: block;
+  border-radius: 6px;}
+.btn, .catalog-card__link, .header__btn{border-radius: 6px;
   font-weight: 500;
-  transition: background-color 0.2s ease;}
-.input, .textarea{border-radius: 4px;
-  border: 1px solid #ccc;
-  padding: 10px 14px;
-  font-size: 15px;}
+  letter-spacing: 0.3px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;}
+.btn--primary:hover, .header__btn:hover{filter: brightness(1.05);}
+.btn--outline:hover{background-color: rgba(234, 88, 12, 0.05);
+  border-color: #ea580c;}
+.form__input, .form__textarea{border-radius: 6px;
+  border: 1px solid #d1d5db;
+  padding: 12px 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  transition: border-color 0.2s ease;}
+.form__input:focus, .form__textarea:focus{border-color: #ea580c;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.1);}
+.table-wrapper{overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;}
 .table{width: 100%;
   border-collapse: collapse;
-  font-size: 15px;}
-.table th, .table td{padding: 12px 16px;
+  font-size: 15px;
+  line-height: 1.6;}
+.table th, .table td{padding: 14px 16px;
   text-align: left;
-  border-bottom: 1px solid #eee;}
-.table tbody tr:nth-child(odd){background-color: #f9f9f9;}
-.table-wrapper{overflow-x: auto;
-  -webkit-overflow-scrolling: touch;}
+  border-bottom: 1px solid #e5e7eb;}
+.table tr:nth-child(even){background-color: #f9fafb;}
+.table th{background-color: #f3f4f6;
+  font-weight: 600;
+  color: #111827;}
 @media (max-width: 768px){
-.hero-title{font-size: 28px;
+.hero__title, .section__title{font-size: 28px;
     line-height: 1.3;}
-.hero-subtitle{font-size: 16px;
-    line-height: 1.5;}
-.catalog-grid, .steps-grid{grid-template-columns: 1fr;
-    gap: 20px;}
-.footer-columns{grid-template-columns: 1fr;
-    gap: 24px;}
+.hero__text, .section__text{font-size: 16px;
+    line-height: 1.6;}
+.catalog-card, .form-card, .step-card{margin-bottom: 20px;}
+.btn, .header__btn{padding: 12px 24px;
+    font-size: 15px;}
 }
 
-/* fix: Подписи карточек и описания мелковаты на десктопе — заголовк */
-.card__title, .card-title, [class*="card"] h3, [class*="card"] h4, [class*="card"] h5{font-size: 17px;}
-.card__description, .card__text, .card-desc, [class*="card"] p, [class*="card"] span:not([class*="title"]):not([class*="badge"]):not([class*="tag"]){font-size: 14px;
-  line-height: 1.5;}
+/* fix: Заголовок H1 набран слишком мелким кеглем для первого экрана */
+h1{font-size: 52px;
+  font-weight: 800;
+  line-height: 1.15;}
+@media (max-width: 768px){
+h1{font-size: 34px;}
+}
+
+/* fix: Заголовок «с доставкой на объект» набран оранжевым на белом  */
+[class*="subtitle"], [class*="heading"] span, h1 span, h2 span, h1 em, h2 em{color: #b35400;}
+
+/* fix: Тёмный CTA-блок внизу: форма справа обрезана по правому краю */
+.cta__form, [class*="cta"] form{max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;}
+.cta__form input, [class*="cta"] form input{width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;}
+[class*="cta"] .form, [class*="cta"] [class*="form__"]{width: 100%;
+  min-width: 0;
+  box-sizing: border-box;}
+
+/* fix: Четыре шага выстроены в одну горизонтальную строку — на деск */
+.steps-grid, [class*="step"]{display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;}
+@media (max-width: 768px){
+.steps-grid, [class*="step"]{grid-template-columns: 1fr;
+    position: relative;
+    padding-left: 32px;}
+.steps-grid::before, [class*="step"]::before{content: "";
+    position: absolute;
+    left: 14px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: currentColor;
+    opacity: .25;}
+}
+
+/* fix: Подзаголовки карточек каталога (названия категорий) очень ме */
+.catalog-card__title, .product-card__title, .category-card__title, .catalog-item__title, .card__title{font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;}
+@media (max-width: 768px){
+.catalog-card__title, .product-card__title, .category-card__title, .catalog-item__title, .card__title{font-size: 16px;}
+}
