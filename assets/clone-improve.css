@@ -13,6 +13,7 @@ img{max-width:100%;height:auto}
 .clone-search input{width:100%;font:inherit;font-size:18px;padding:14px 16px;border:2px solid #d6dbe1;border-radius:12px}.clone-search input:focus{outline:none;border-color:#c25100}
 .clone-found{margin:18px 0 8px;color:#4b5563}.clone-hit{display:block;padding:14px 16px;margin:8px 0;border:1px solid #e3e7ec;border-radius:12px;color:#15181d;text-decoration:none;background:#fff}
 .clone-hit:hover{border-color:#c25100}.clone-hit b{display:block;font-size:17px}.clone-hit span{display:block;margin-top:4px;font-size:14px;color:#4b5563}
+/* hidden headings stay hidden whatever a later fix says */
 .cx-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 @media (max-width:800px){.clone-3d{min-height:60vh;margin:16px 8px}.clone-3d__text{padding:16px;margin:12px}}
 
