@@ -12,7 +12,7 @@ window.LESA = (where, opt = {}) => {
   (box.querySelector('[data-scene]') || box).prepend(holder);
   let gl;
   try { gl = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); } catch { return; }
-  gl.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 1.75));
+  gl.setPixelRatio(Math.min(devicePixelRatio, small ? 2 : 2));
   gl.toneMapping = T.ACESFilmicToneMapping;
   gl.toneMappingExposure = 1.15;
   gl.shadowMap.enabled = !small;
@@ -183,7 +183,7 @@ window.LESA = (where, opt = {}) => {
     scene.fog = new T.Fog('#dfe6ec', 40, 130);
     sky.material = new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, uniforms: { t: { value: 0 } }, vertexShader: 'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 p;void main(){float y=max(p.y,0.);gl_FragColor=vec4(mix(vec3(.88,.91,.94),vec3(.47,.66,.86),smoothstep(0.,.6,y)),1.);}' });
     const plaster = paper(1024, 1024, g => { g.fillStyle = '#d9d2c5'; g.fillRect(0, 0, 1024, 1024); for (let k = 0; k < 2600; k++) { const v = 196 + rnd() * 30; g.fillStyle = `rgba(${v},${v - 6},${v - 16},.35)`; g.fillRect(rnd() * 1024, rnd() * 1024, 3, 3); } for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { const x = c * 256 + 62, y = r * 256 + 52; g.fillStyle = '#f4f1ea'; g.fillRect(x - 8, y - 8, 148, 166); g.fillStyle = '#5d7387'; g.fillRect(x + 4, y + 4, 124, 142); g.fillStyle = '#f4f1ea'; g.fillRect(x + 62, y, 8, 150); g.fillRect(x, y + 60, 132, 7); } });
-    plaster.wrapS = plaster.wrapT = T.RepeatWrapping; plaster.repeat.set(wallW / 12, wallH / 12);
+    plaster.anisotropy = gl.capabilities.getMaxAnisotropy(); if (T.SRGBColorSpace) plaster.colorSpace = T.SRGBColorSpace; plaster.wrapS = plaster.wrapT = T.RepeatWrapping; plaster.repeat.set(wallW / 12, wallH / 12);
     wall.material = new T.MeshStandardMaterial({ map: plaster, roughness: 0.9 });
     ground.material = new T.MeshStandardMaterial({ color: '#b8b2a6', roughness: 1 });
     city.material = new T.MeshStandardMaterial({ color: '#c4c9ce', roughness: 1 });
@@ -194,7 +194,7 @@ window.LESA = (where, opt = {}) => {
   }
 
   // ---- Dimensions from the drawing, shown once the thing stands.
-  const marks = [['3 м', V(X0 + BAY * 1.5, -0.1, DEEP + 0.5)], ['2 м', V(X0 + bays * BAY + 0.25, 1, DEEP + 0.1)], ['1 м', V(X0 - 0.25, 2.5, 0.5)]].map(([t, v]) => { const e = document.createElement('span'); e.textContent = t; e.style.cssText = `position:absolute;left:0;top:0;font:600 ${small ? 12 : 15}px/1 Bahnschrift,'Segoe UI',sans-serif;color:#fff;background:#14181ccc;border-left:3px solid #${accent.getHexString()};padding:6px 9px;opacity:0;transition:opacity .5s;white-space:nowrap`; holder.append(e); return { e, v }; });
+  const marks = [['Шаг секции 3 м', V(X0 + BAY * 1.5, -0.1, DEEP + 0.5)], ['Высота яруса 2 м', V(X0 + bays * BAY + 0.25, 1, DEEP + 0.1)], ['Ширина прохода 1 м', V(X0 - 0.25, 2.5, 0.5)]].map(([t, v]) => { const e = document.createElement('span'); e.textContent = t; e.style.cssText = `position:absolute;left:0;top:0;font:600 ${small ? 12 : 15}px/1 Bahnschrift,'Segoe UI',sans-serif;color:#fff;background:#14181ccc;border-left:3px solid #${accent.getHexString()};padding:6px 9px;opacity:0;transition:opacity .5s;white-space:nowrap`; holder.append(e); return { e, v }; });
 
   // ---- Running.
   let goal = calm ? 1 : 0, p = calm ? 1 : 0, born = performance.now(), seen = true, mx = 0, my = 0, sx = 0, sy = 0, shownAt = -1;
@@ -229,6 +229,13 @@ window.LESA = (where, opt = {}) => {
   const read = () => { const r = track.getBoundingClientRect(), run = Math.max(1, r.height - innerHeight), k = r.height < innerHeight * 1.4 ? (innerHeight - r.top) / Math.max(1, (innerHeight + r.height) / 2) : -r.top / run; goal = calm ? 1 : Math.max(0, Math.min(1, k)); };
   addEventListener('scroll', read, { passive: true });
   read();
+  let ua = 0, ue = 0, uz = 1, drag = null; const opts = new Map(); holder.style.touchAction = 'pan-y'; const orbit = box.classList.contains('clone-3d'); if (orbit) { holder.style.cursor = 'grab'; holder.style.pointerEvents = 'auto'; }
+  holder.addEventListener('pointerdown', e => { opts.set(e.pointerId, [e.clientX, e.clientY]); drag = [e.clientX, e.clientY, ua, ue]; holder.style.cursor = 'grabbing'; holder.setPointerCapture?.(e.pointerId); });
+  holder.addEventListener('pointermove', e => { if (!opts.has(e.pointerId)) return; const was = [...opts.values()]; opts.set(e.pointerId, [e.clientX, e.clientY]); if (opts.size === 2) { const n = [...opts.values()], d0 = Math.hypot(was[0][0] - was[1][0], was[0][1] - was[1][1]), d1 = Math.hypot(n[0][0] - n[1][0], n[0][1] - n[1][1]); if (d0) uz = Math.min(1.6, Math.max(0.6, uz * d0 / d1)); return; } if (drag) { ua = Math.max(-0.85, Math.min(0.85, drag[2] - (e.clientX - drag[0]) * 0.005)); if (e.pointerType !== 'touch') ue = Math.max(-0.5, Math.min(0.9, drag[3] + (e.clientY - drag[1]) * 0.006)); } });
+  const oup = e => { opts.delete(e.pointerId); if (!opts.size) { drag = null; holder.style.cursor = 'grab'; } }; holder.addEventListener('pointerup', oup); holder.addEventListener('pointercancel', oup);
+  holder.addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); uz = Math.min(1.6, Math.max(0.6, uz * (1 + e.deltaY * 0.002))); }, { passive: false });
+  const zb = document.createElement('div'); zb.style.cssText = 'position:absolute;right:12px;bottom:12px;display:flex;gap:6px;z-index:3'; [['+', 0.8, 'Приблизить'], ['−', 1.25, 'Отдалить'], ['⟲', 0, 'Вернуть вид']].forEach(([t, k, l]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-label', l); b.style.cssText = 'width:44px;height:44px;border-radius:50%;border:1px solid #e1e3e7;background:#fff;color:#141519;font:600 20px/1 system-ui;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)'; b.onclick = () => { if (k) uz = Math.min(1.6, Math.max(0.6, uz * k)); else { ua = ue = 0; uz = 1; } }; zb.append(b); }); if (orbit) holder.append(zb);
+  const hint = document.createElement('div'); hint.textContent = innerWidth < 700 ? 'Потяните — повернуть' : 'Потяните, чтобы повернуть · +/− или два пальца — приблизить'; hint.style.cssText = 'position:absolute;left:12px;bottom:18px;font:500 13px/1.3 system-ui;color:#33363d;background:rgba(255,255,255,.85);padding:6px 10px;border-radius:8px;z-index:3;max-width:calc(100% - 190px);pointer-events:none'; if (orbit) holder.append(hint);
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
   new IntersectionObserver(l => { const was = seen; seen = l[0].isIntersecting; if (seen && !was) requestAnimationFrame(tick); }, { rootMargin: '10%' }).observe(box);
   let before = 0;
@@ -241,11 +248,11 @@ window.LESA = (where, opt = {}) => {
     p += ((goal > 0.001 ? Math.min(1, want) : own) - p) * Math.min(1, dt * 5);
     place(p);
     sx += (mx - sx) * Math.min(1, dt * 3); sy += (my - sy) * Math.min(1, dt * 3);
-    const tall = cam.aspect < 0.9, g = goal, a = -0.62 + g * 1.08 + sx * 0.16 + (calm ? 0 : Math.sin(time * 0.22) * 0.02), far = tall ? 27 - g * 3 : 19.5 - Math.sin(g * Math.PI) * 4.5 + g * 1.5, high = 2.6 + g * 3.6 - sy * 1.2;
+    const tall = cam.aspect < 0.9, g = goal, a = ua - 0.62 + g * 1.08 + sx * 0.16 + (calm ? 0 : Math.sin(time * 0.22) * 0.02), far = tall ? 27 - g * 3 : 19.5 - Math.sin(g * Math.PI) * 4.5 + g * 1.5, high = 2.6 + g * 3.6 - sy * 1.2;
     // On a wide screen the scaffold stands to the right, the words to the left.
     const off = tall ? 0 : -Math.min(4.2, cam.aspect * 2.2) * (1 - g * 0.05);
     mid.set(off * Math.cos(a), tall ? 4.2 + g * 1.6 : 2.5 + g * 1.5, -off * Math.sin(a));
-    cam.position.set(mid.x + Math.sin(a) * far, mid.y + high - 1.4, mid.z + Math.cos(a) * far);
+    const fz = far * uz; cam.position.set(mid.x + Math.sin(a) * fz, mid.y + (high - 1.4) * uz + ue * fz * 0.6, mid.z + Math.cos(a) * fz);
     cam.lookAt(mid);
     sky.material.uniforms.t.value = time;
     if (!calm) { arm.rotation.y = Math.sin(time * 0.07) * 1.3; eye.visible = time % 1.6 < 0.9; motes.rotation.y = time * 0.012; motes.position.y = Math.sin(time * 0.2) * 0.4; beams.forEach((b, i) => { b.rotation.z = (i ? -1 : 1) * (0.34 + Math.sin(time * 0.3 + i * 2) * 0.16); b.rotation.x = -0.3; }); }
