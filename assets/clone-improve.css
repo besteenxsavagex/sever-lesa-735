@@ -17,6 +17,14 @@ img{max-width:100%;height:auto}
 /* hidden headings stay hidden whatever a later fix says */
 .cx-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 @media (max-width:800px){.clone-3d{min-height:60vh;margin:16px 8px}.clone-3d__text{padding:16px;margin:12px}}
+/* rhythm: two neighbouring sections on the same background share one gap, never two (owner 23.12: «отступ слишком большой») */
+.sec:not(.alt):not(.band)+.sec:not(.alt):not(.band),.sec.alt+.sec.alt{padding-top:0}
+#calc-home .calc{padding-bottom:0;align-items:stretch}
+.calc .out{display:flex;flex-direction:column}.calc .out .sumline{margin-top:auto}
+/* a menu button shows that it is open */
+button[aria-controls][aria-expanded] svg{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+button[aria-controls][aria-expanded="true"] svg{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){button[aria-controls][aria-expanded] svg{transition:none}}
 
 /* designer */
 .catalog-card, .step-card, .form-card{border-radius: 12px;
@@ -125,3 +133,12 @@ h1 em, h1 span, [class*="heading"] em, [class*="title"] em, [class*="heading"] s
 
 /* fix: Заголовок «с доставкой на объект» выделен оранжевым, но оран */
 .heading-accent, .heading__accent, .title__accent, .hero__title span, .section-title span, h1 span, h2 span, h3 span{color: #b35a00;}
+
+/* rhythm: two neighbouring sections on the same background share one gap, never two (owner 23.12: «отступ слишком большой») */
+.sec:not(.alt):not(.band)+.sec:not(.alt):not(.band),.sec.alt+.sec.alt{padding-top:0}
+#calc-home .calc{padding-bottom:0;align-items:stretch}
+.calc .out{display:flex;flex-direction:column}.calc .out .sumline{margin-top:auto}
+/* a menu button shows that it is open */
+button[aria-controls][aria-expanded] svg{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+button[aria-controls][aria-expanded="true"] svg{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){button[aria-controls][aria-expanded] svg{transition:none}}
