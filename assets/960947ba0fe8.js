@@ -1,3 +1,21 @@
+/* cx-base */
+var __cxB=(function(){var s=document.currentScript&&document.currentScript.src||location.href;return s.replace(/assets\/[^\/]*$/,"").replace(/[^\/]*$/,"")})();
+var __cxFix=function(d){(function w(o){for(var k in o){var v=o[k];if(typeof v==="string"&&/^assets\//.test(v))o[k]=__cxB+v;else if(v&&typeof v==="object")w(v)}})(d);return d};
+var __cxText=function(b){var f=function(n){return Math.round(n).toLocaleString("ru-RU")+" ₽"},L=[],sum=0,ask=0;
+(b.items||[]).forEach(function(i){var s=(i.price||0)*i.qty;sum+=s;if(!i.price)ask++;L.push("• "+i.name+" — "+i.qty+" "+(i.unit||"шт")+(i.price?" × "+f(i.price)+" = "+f(s):" (цена по запросу)"))});
+var t=["Заявка с сайта"];if(L.length){t.push("Состав:");t.push.apply(t,L);if(sum)t.push("Итого ≈ "+f(sum)+(ask?" + "+ask+" поз. по запросу":"")+", без доставки");else if(ask)t.push("Цены по запросу")}
+if(b.product_name)t.push("Товар: "+b.product_name+(b.qty?", "+b.qty+" шт":""));if(b.calc)t.push("Расчёт: "+b.calc);if(b.comment)t.push("Комментарий: "+b.comment);
+var N={name:"Имя",company:"Компания",city:"Город",phone:"Телефон",email:"Почта"};for(var k in N)if(b[k])t.push(N[k]+": "+b[k]);return t.join("\n")};
+var __cxPost=function(u,o){if(window.CX_ORDER_URL)return fetch(window.CX_ORDER_URL,o);var b={};try{b=JSON.parse(o&&o.body||"{}")}catch(e){}
+var txt=__cxText(b);window.__cxOrder=txt;var fm=document.querySelector('form[data-form="'+b.type+'"]'),box=fm&&fm.parentNode.querySelector(".cx-order");
+if(!document.getElementById("cx-order-css")){var st=document.createElement("style");st.id="cx-order-css";st.textContent=".cx-order{margin:16px 0;padding:16px;border:1px solid rgba(127,127,127,.35);border-radius:12px}.cx-order pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:8px 0;padding:12px;background:rgba(127,127,127,.08);border-radius:8px}.cx-order-act{display:flex;flex-wrap:wrap;gap:8px}";document.head.appendChild(st)}if(fm&&!box){box=document.createElement("div");box.className="cx-order";box.setAttribute("role","status");fm.parentNode.insertBefore(box,fm.nextSibling)}
+if(box){var wa=document.querySelector('a[href*="wa.me/"]'),tg=document.querySelector('a[href*="t.me/"]'),ph=document.querySelector('a[href^="tel:"]');
+box.innerHTML='<p><b>Заявка собрана.</b> Отправьте её менеджеру одним нажатием или продиктуйте по телефону:</p><pre></pre><p class="cx-order-act"></p>';box.querySelector("pre").textContent=txt;var act=box.querySelector(".cx-order-act");
+var add=function(cls,href,text){var a=document.createElement("a");a.className=cls;a.href=href;a.textContent=text;if(/^http/.test(href)){a.target="_blank";a.rel="noopener"}act.appendChild(a)};
+if(wa)add("btn btn-accent",wa.href.split("?")[0]+"?text="+encodeURIComponent(txt),"Отправить в WhatsApp");if(tg)add("btn btn-line",tg.href,"Telegram");
+var c=document.createElement("button");c.type="button";c.className="btn btn-line";c.textContent="Скопировать текст";c.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(txt);c.textContent="Скопировано"};act.appendChild(c);
+if(ph)add("btn btn-line",ph.href,(ph.textContent||"").trim()||"Позвонить");box.scrollIntoView({block:"nearest"});setTimeout(function(){var e=fm.querySelector("[data-err]");if(e)e.style.display="none"},80)}
+return Promise.resolve({ok:false,json:function(){return Promise.resolve({error:"текст заявки ниже"})}})};
 (() => {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
@@ -8,7 +26,7 @@
   const norm = s => String(s).toLowerCase().replace(/ё/g, "е").replace(/[×x]/g, "х");
 
   let DATA = null;
-  const data = () => DATA ? Promise.resolve(DATA) : fetch("/data.json").then(r => r.json()).then(d => {
+  const data = () => DATA ? Promise.resolve(DATA) : fetch(__cxB+"data.json").then(r => r.json()).then(__cxFix).then(d => {
     d.byId = Object.fromEntries(d.products.map(p => [p.id, p])); return (DATA = d);
   });
 
@@ -57,7 +75,7 @@
     if (t.matches("[data-calcadd]")) { calcToCart(); return; }
     if (t.matches("[data-callback]")) {
       const f = document.querySelector('[data-form="callback"]');
-      if (f) { f.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => f.name.focus(), 400); } else location.href = "/#contacts";
+      if (f) { f.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => f.name.focus(), 400); } else location.href = __cxB + "#contacts";
       return;
     }
     closeMega(e);
@@ -115,7 +133,7 @@
     }
     const btn = $("button[type=submit]", f); btn.disabled = true;
     try {
-      const r = await fetch("/api/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const r = await __cxPost("/api/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error(j.error || "Ошибка сервера");
       if (f.dataset.form === "cart") {
@@ -138,8 +156,8 @@
       const v = q.value.trim(); sel = -1;
       if (v.length < 2) { sg.classList.remove("open"); return; }
       const d = await data(); const r = d.products.filter(p => match(p, v));
-      sg.innerHTML = r.slice(0, 7).map(p => `<a href="/product/${p.id}/"><img src="${p.img}" alt=""><span class="n">${esc(p.name)}</span><span class="p">${p.price ? (p.from ? "от " : "") + fmt(p.price) : "по запросу"}</span></a>`).join("")
-        + (r.length ? `<a class="all" href="/search/?q=${encodeURIComponent(v)}">Все результаты (${r.length}) →</a>` : `<a class="all" href="/#request">Ничего не нашли — пришлите список, подберём →</a>`);
+      sg.innerHTML = r.slice(0, 7).map(p => `<a href="${__cxB}product/${p.id}/"><img src="${p.img}" alt=""><span class="n">${esc(p.name)}</span><span class="p">${p.price ? (p.from ? "от " : "") + fmt(p.price) : "по запросу"}</span></a>`).join("")
+        + (r.length ? `<a class="all" href="${__cxB}search/?q=${encodeURIComponent(v)}">Все результаты (${r.length}) →</a>` : `<a class="all" href="${__cxB}#request">Ничего не нашли — пришлите список, подберём →</a>`);
       sg.classList.add("open");
     });
     q.addEventListener("keydown", e => {
@@ -152,8 +170,8 @@
     document.addEventListener("click", e => { if (!e.target.closest(".search")) sg.classList.remove("open"); });
   }
 
-  const card = (p, d) => `<article class="pcard"><a class="pimg" href="/product/${p.id}/" tabindex="-1"><img src="${p.img}" alt=""></a>
-<div><h3><a href="/product/${p.id}/">${esc(p.name)}</a></h3><p class="d">${esc(p.desc)}</p><div class="sp"><span>Раздел: <b>${esc(d.cats[p.cat].name)}</b></span></div></div>
+  const card = (p, d) => `<article class="pcard"><a class="pimg" href="${__cxB}product/${p.id}/" tabindex="-1"><img src="${p.img}" alt=""></a>
+<div><h3><a href="${__cxB}product/${p.id}/">${esc(p.name)}</a></h3><p class="d">${esc(p.desc)}</p><div class="sp"><span>Раздел: <b>${esc(d.cats[p.cat].name)}</b></span></div></div>
 <div class="buy"><div class="price${p.price ? "" : " q"}">${priceText(p)}</div><div class="act"><div class="qty"><button type="button" data-dec aria-label="Меньше">−</button><input type="number" min="1" value="1" aria-label="Количество" data-qty><button type="button" data-inc aria-label="Больше">+</button></div>
 <button class="btn btn-dark btn-sm" data-add="${p.id}">В корзину</button></div><button class="link" data-oneclick="${p.id}">Купить в 1 клик</button></div></article>`;
 
@@ -180,7 +198,7 @@
       $("[data-rows]").innerHTML = ids.map(id => {
         const p = d.byId[id], s = p.price * c[id]; total += s; if (!p.price) ask++;
         return `<div class="crow"><div class="pimg"><img src="${p.img}" alt=""></div>
-<div><a href="/product/${p.id}/">${esc(p.name)}</a><div class="u">${p.price ? (p.from ? "от " : "") + fmt(p.price) + " / " + esc(p.unit) : "цена по запросу"}</div></div>
+<div><a href="${__cxB}product/${p.id}/">${esc(p.name)}</a><div class="u">${p.price ? (p.from ? "от " : "") + fmt(p.price) + " / " + esc(p.unit) : "цена по запросу"}</div></div>
 <div class="qty"><button type="button" data-dec aria-label="Меньше">−</button><input type="number" min="1" value="${c[id]}" aria-label="Количество" data-cq="${id}"><button type="button" data-inc aria-label="Больше">+</button></div>
 <div class="sum">${p.price ? fmt(s) : "—"}</div><button class="rm" data-rm="${id}" aria-label="Удалить">×</button></div>`;
       }).join("");
