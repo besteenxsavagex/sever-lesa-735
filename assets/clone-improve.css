@@ -48,11 +48,20 @@ input[type=checkbox]:checked{transform:scale(1.12)}
 @keyframes cx-ripple{to{transform:scale(1);opacity:0}}
 header nav a:not([class*=btn]),.nav a:not([class*=btn]),.menu a:not([class*=btn]),footer a:not([class*=btn]),.foot a:not([class*=btn]){background:linear-gradient(currentColor,currentColor) 50% 100%/0 1.5px no-repeat;padding-bottom:2px}
 :is(header nav a,.nav a,.menu a,footer a,.foot a):not([class*=btn]):not(#cx_):hover{background-size:100% 1.5px;color:var(--cx-acc)}
-a[href^="tel:"]:not([class*=btn]):not(#cx_):hover{color:var(--cx-acc);letter-spacing:.02em}
-a[href^="tel:"]:not([class*=btn]):hover svg,a[href^="tel:"]:not([class*=btn]):hover img{animation:cx-ring .6s var(--cx-ease)}
-@keyframes cx-ring{20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(4deg)}}
-:is(.logo,.brand,header a[href$="index.html"]:has(img,svg)) :is(img,svg){transition:transform .6s cubic-bezier(.3,1.6,.5,1),filter .4s}
-:is(.logo,.brand,header a[href$="index.html"]:has(img,svg)):hover :is(img,svg){transform:rotate(-6deg) scale(1.07);filter:drop-shadow(0 6px 12px color-mix(in srgb,var(--cx-acc) 40%,transparent))}
+/* owner 24.12: «я точно не хотел разворота логотипа… номер телефона резко увеличивается… поиск просто вылетел из строки».
+   Calm hovers as good shops have them: the logo, the phone and the parts of one field never move or grow; only colour and opacity change */
+a[href^="tel:"]:not([class*=btn]):not(#cx_){transition:color .3s var(--cx-ease)}
+a[href^="tel:"]:not([class*=btn]):not(#cx_):hover{color:var(--cx-acc)}
+:is(.logo,.brand,header a[href$="index.html"]:has(img,svg)):not(#cx_){transition:opacity .3s var(--cx-ease),color .3s var(--cx-ease)}
+:is(.logo,.brand,header a[href$="index.html"]:has(img,svg)):not(#cx_):hover{opacity:.82}
+:is(.logo,.brand,header a[href$="index.html"]:has(img,svg)) :is(img,svg):not(#cx_){transform:none!important}
+:is(form[role=search],.search) :is(button,.btn,[type=submit]):not(#cx_):is(:hover,:active){transform:none!important;box-shadow:none!important;filter:brightness(1.1)}
+:is(form[role=search],.search) :is(button,.btn,[type=submit]):not(#cx_){transition:filter .25s,background-color .25s,color .25s}
+:is(form[role=search],.search) :is(button,.btn,[type=submit]) svg{transition:transform .3s var(--cx-ease)}:is(form[role=search],.search) :is(button,.btn,[type=submit]):hover svg{transform:translateX(2px)}
+:is(form[role=search],.search):not(#cx_):focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--cx-acc) 22%,transparent);border-radius:inherit}
+/* the calculator: the list and its total close up, no empty band between them; the heading and its line keep air above the cards (owner 24.12) */
+.calc:not(#cx_){align-items:start}
+.calc .out .sumline:not(#cx_){margin-top:0}.calc>.out:not(#cx_){align-self:start;height:auto;min-height:0}#calc-home h2:not(#cx_){margin-bottom:10px}#calc-home .wrap>p:not(#cx_){margin:0 0 28px}
 :is(.logo,.brand):not(#cx_):hover{color:var(--cx-acc)}
 :is(.pcard,.card,.cat-card,.ccard):not(#cx_){border-radius:18px;transition:transform .5s var(--cx-ease),box-shadow .5s var(--cx-ease),border-color .4s}
 :is(.pcard,.card,.cat-card,.ccard):not(#cx_):hover{transform:translateY(-6px);box-shadow:0 26px 50px -28px rgba(15,18,24,.45);border-color:color-mix(in srgb,var(--cx-acc) 35%,transparent)}
