@@ -25,6 +25,19 @@ img{max-width:100%;height:auto}
 button[aria-controls][aria-expanded] svg{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
 button[aria-controls][aria-expanded="true"] svg{transform:rotate(90deg)}
 @media (prefers-reduced-motion:reduce){button[aria-controls][aria-expanded] svg{transition:none}}
+/* forms: owner 24.12 «при нажатии на текстовые поля плавно рамочка появлялась… из середины вырисовывалась»: four lines grow from the middle of each side, then a soft shadow closes the corners */
+:is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]):not([type=button]):not([type=hidden]):not([type=file]),textarea,select){--cx-a:var(--accent,#e96200);background-image:linear-gradient(var(--cx-a),var(--cx-a)),linear-gradient(var(--cx-a),var(--cx-a)),linear-gradient(var(--cx-a),var(--cx-a)),linear-gradient(var(--cx-a),var(--cx-a));background-repeat:no-repeat;background-origin:border-box;background-clip:border-box;background-position:50% 0,50% 100%,0 50%,100% 50%;background-size:0 2px,0 2px,2px 0,2px 0;transition:background-size .5s cubic-bezier(.2,.8,.2,1),border-color .35s ease,box-shadow .45s ease .2s}
+:is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]):not([type=button]):not([type=hidden]):not([type=file]),textarea,select):hover{border-color:color-mix(in srgb,var(--cx-a) 45%,transparent)}
+:is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]):not([type=button]):not([type=hidden]):not([type=file]),textarea,select):focus{outline:0;border-color:transparent;background-size:100% 2px,100% 2px,2px 100%,2px 100%;box-shadow:0 0 0 4px color-mix(in srgb,var(--cx-a) 14%,transparent),0 10px 28px -14px rgba(0,0,0,.28)}
+:focus-within>label,label:has(+input:focus,+textarea:focus,+select:focus){color:var(--cx-a,var(--accent,#e96200));transition:color .3s}
+label{transition:color .3s}
+input[type=checkbox]{accent-color:var(--accent,#e96200);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+input[type=checkbox]:checked{transform:scale(1.12)}
+:is(button[type=submit],input[type=submit]){transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,filter .3s}
+:is(button[type=submit],input[type=submit]):hover{transform:translateY(-2px);box-shadow:0 14px 30px -14px var(--accent,#e96200);filter:saturate(1.1)}
+:is(button[type=submit],input[type=submit]):active{transform:translateY(0) scale(.98)}
+.cx-law{max-width:760px}.cx-law h2{margin:1.8em 0 .5em}.cx-law p{line-height:1.65}.cx-law-date{opacity:.65;font-size:.92em}
+@media (prefers-reduced-motion:reduce){:is(input,textarea,select,button,label){transition:none!important}}
 
 /* designer */
 .catalog-card, .step-card, .form-card{border-radius: 12px;
