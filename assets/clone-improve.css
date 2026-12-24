@@ -85,6 +85,10 @@ details>summary{cursor:pointer}details[open]>summary~*{animation:cx-open .45s va
 .cx-rv :is(.pimg,figure,.pic) img{clip-path:inset(0 0 100% 0)}
 .cx-rv.cx-in :is(.pimg,figure,.pic) img{clip-path:inset(0);transition:clip-path 1.1s var(--cx-ease) calc(var(--cx-d,0ms) + 120ms),transform .8s var(--cx-ease)}
 main img{transition:opacity .6s ease}main img.cx-load{opacity:0}
+/* hidden means hidden: an empty cart showed the order form beside «Корзина пуста» (24.12) */
+[hidden]:not(#cx_){display:none!important}
+/* the first screen's shot is a card on the calm scene, in front of the shape */
+.hero-art img:not(#cx_){border-radius:18px;mix-blend-mode:normal;box-shadow:0 30px 60px -20px rgba(20,21,25,.35);filter:none}
 /* real pictures fill their card frame: no white fields, one size and style (owner 24.12) */
 :is(.pimg,.pic,.gal) img:not(#cx_){mix-blend-mode:normal;object-fit:cover;padding:0}
 .cat .pic:not(#cx_){padding:0;background:#e4e9ee;overflow:hidden}
