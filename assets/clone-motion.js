@@ -46,6 +46,10 @@
     addEventListener('scroll', tick, { passive: true }); tick();
   }
 
+  // a product shot on white is marked, so its frame becomes a soft well and the white melts into it (owner 24.12: «на белом фоне детали с фоном выглядят не круто»)
+  var white = function (img) { try { var c = document.createElement('canvas'); c.width = c.height = 12; var x = c.getContext('2d'); x.drawImage(img, 0, 0, 12, 12); var d = x.getImageData(0, 0, 12, 12).data, w = 0; [0, 11, 132, 143].forEach(function (i) { var p = i * 4; if (d[p] > 232 && d[p + 1] > 232 && d[p + 2] > 232) w++; }); img.classList.toggle('cx-white', w >= 3); if (w >= 3 && img.parentElement) img.parentElement.classList.add('cx-well'); } catch (e) {} };
+  [].forEach.call(document.querySelectorAll('main img'), function (i) { if (i.complete && i.naturalWidth) white(i); else i.addEventListener('load', function () { white(i); }, { once: true }); });
+
   // reveal: what is below the first screen rises into view; what is already seen is never hidden
   var list = [].slice.call(document.querySelectorAll(['main section', 'main article', '.pcard', '.card', 'footer', '.foot', 'h2'].concat(hosts).join(',')));
   if (!('IntersectionObserver' in window)) { list.forEach(function (e) { e.classList.add('cx-in'); }); return; }

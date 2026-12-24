@@ -68,6 +68,19 @@ details>summary{cursor:pointer}details[open]>summary~*{animation:cx-open .45s va
 ::view-transition-old(root){animation:cx-out .28s ease both}::view-transition-new(root){animation:cx-in .45s var(--cx-ease) both}
 @keyframes cx-out{to{opacity:0;transform:translateY(-8px)}}@keyframes cx-in{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){.cx-rv{opacity:1;transform:none}*{animation:none!important}}
+/* texts: a calm reading column, questions open smoothly */
+.cx-about .cx-about__body{max-width:820px;padding:8px 0 24px}.cx-about h2{margin:0 0 14px}.cx-about h3{margin:26px 0 10px}.cx-about p{line-height:1.7;margin:0 0 12px}
+.cx-about ul{margin:0;padding-left:20px;line-height:1.7}
+.cx-about details{border:1px solid color-mix(in srgb,currentColor 14%,transparent);border-radius:14px;padding:14px 18px;margin:0 0 10px;transition:border-color .35s,box-shadow .35s}
+.cx-about details[open]{border-color:color-mix(in srgb,var(--cx-acc) 45%,transparent);box-shadow:0 12px 30px -22px rgba(0,0,0,.35)}
+.cx-about summary{font-weight:600;list-style:none}.cx-about summary::-webkit-details-marker{display:none}
+.cx-about summary::after{content:"+";float:right;transition:transform .35s var(--cx-ease);color:var(--cx-acc)}.cx-about details[open] summary::after{transform:rotate(45deg)}
+.cx-about details p{margin:10px 0 0}
+/* product shots: owner 24.12 «на белом фоне детали с фоном выглядят не круто… радиусы, без отступов поверху и слева, как завершающая часть блока».
+   As in award shops: the picture closes the card edge to edge, a shot on white sits in a soft cool well and its white melts into it */
+.cx-well:not(#cx_){background:radial-gradient(120% 95% at 50% 32%,#f7f9fb 0,#e4e9ee 100%)}
+.cx-well img.cx-white:not(#cx_){mix-blend-mode:multiply;object-fit:contain;padding:8%;box-sizing:border-box}
+@media (min-width:701px){:is(.pcard,.product-card):not(#cx_){padding:0 20px 0 0;overflow:hidden;align-items:stretch}:is(.pcard,.product-card)>:is(.pimg,figure):not(#cx_){border-radius:0;aspect-ratio:auto;min-height:150px;height:100%;align-self:stretch}:is(.pcard,.product-card)>:not(.pimg):not(figure):not(#cx_){align-self:center;padding-block:16px}:is(.pcard,.product-card) .pimg img:not(.cx-white):not(#cx_){object-fit:cover}}
 
 /* designer */
 .catalog-card, .step-card, .form-card{border-radius: 12px;
