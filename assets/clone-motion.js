@@ -46,10 +46,11 @@
     addEventListener('scroll', tick, { passive: true }); tick();
   }
 
+  // only inside cards and galleries: on the first screen the well multiplied the hero shot over the orange shape (24.12)
   // a product shot on white is marked, so its frame becomes a soft well and the white melts into it (owner 24.12: «на белом фоне детали с фоном выглядят не круто»)
   var white = function (img) { try { var c = document.createElement('canvas'); c.width = c.height = 12; var x = c.getContext('2d'); x.drawImage(img, 0, 0, 12, 12); var d = x.getImageData(0, 0, 12, 12).data, w = 0; [0, 11, 132, 143].forEach(function (i) { var p = i * 4; if (d[p] > 232 && d[p + 1] > 232 && d[p + 2] > 232) w++; }); img.classList.toggle('cx-white', w >= 3); if (w >= 3 && img.parentElement) img.parentElement.classList.add('cx-well'); } catch (e) {} };
   // a picture still loading shows up softly when it arrives, never pops in (lovably.com, from Korsano's references)
-  [].forEach.call(document.querySelectorAll('main img'), function (i) { if (i.complete && i.naturalWidth) white(i); else { if (!calm) i.classList.add('cx-load'); i.addEventListener('load', function () { white(i); i.classList.remove('cx-load'); }, { once: true }); i.addEventListener('error', function () { i.classList.remove('cx-load'); }, { once: true }); } });
+  [].forEach.call(document.querySelectorAll('main :is(.pcard,.card,.product-card,.pimg,.pic,.gal,article) img'), function (i) { if (i.closest('.hero, [class*=hero], header')) return; if (i.complete && i.naturalWidth) white(i); else { if (!calm) i.classList.add('cx-load'); i.addEventListener('load', function () { white(i); i.classList.remove('cx-load'); }, { once: true }); i.addEventListener('error', function () { i.classList.remove('cx-load'); }, { once: true }); } });
 
   // reveal: what is below the first screen rises into view; what is already seen is never hidden
   var list = [].slice.call(document.querySelectorAll(['main section', 'main article', '.pcard', '.card', 'footer', '.foot', 'h2'].concat(hosts).join(',')));

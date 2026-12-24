@@ -85,6 +85,10 @@ details>summary{cursor:pointer}details[open]>summary~*{animation:cx-open .45s va
 .cx-rv :is(.pimg,figure,.pic) img{clip-path:inset(0 0 100% 0)}
 .cx-rv.cx-in :is(.pimg,figure,.pic) img{clip-path:inset(0);transition:clip-path 1.1s var(--cx-ease) calc(var(--cx-d,0ms) + 120ms),transform .8s var(--cx-ease)}
 main img{transition:opacity .6s ease}main img.cx-load{opacity:0}
+/* real pictures fill their card frame: no white fields, one size and style (owner 24.12) */
+:is(.pimg,.pic,.gal) img:not(#cx_){mix-blend-mode:normal;object-fit:cover;padding:0}
+.cat .pic:not(#cx_){padding:0;background:#e4e9ee;overflow:hidden}
+.cat .pic img:not(#cx_),.pcard .pimg img:not(#cx_){inset:0;left:0;top:0;width:100%;height:100%}
 
 /* designer */
 .catalog-card, .step-card, .form-card{border-radius: 12px;
@@ -202,3 +206,11 @@ h1 em, h1 span, [class*="heading"] em, [class*="title"] em, [class*="heading"] s
 button[aria-controls][aria-expanded] svg{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
 button[aria-controls][aria-expanded="true"] svg{transform:rotate(90deg)}
 @media (prefers-reduced-motion:reduce){button[aria-controls][aria-expanded] svg{transition:none}}
+
+/* fix: Мышка стоит у края, а «Жду звонка» не стоит на месте: наведе */
+#contacts .field{position: relative;
+  overflow: hidden;}
+#contacts .btn.btn-accent{transform: none;
+  transition: transform 0.3s ease;
+  will-change: transform;}
+#contacts .field:hover .btn.btn-accent{transform: translateY(-4px);}
