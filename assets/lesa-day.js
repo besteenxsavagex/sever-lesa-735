@@ -257,7 +257,7 @@ window.LESA = (where, opt = {}) => {
     sky.material.uniforms.t.value = time;
     if (!calm) { arm.rotation.y = Math.sin(time * 0.07) * 1.3; eye.visible = time % 1.6 < 0.9; motes.rotation.y = time * 0.012; motes.position.y = Math.sin(time * 0.2) * 0.4; beams.forEach((b, i) => { b.rotation.z = (i ? -1 : 1) * (0.34 + Math.sin(time * 0.3 + i * 2) * 0.16); b.rotation.x = -0.3; }); }
     gl.render(scene, cam);
-    for (const m of marks) { const v = m.v.clone().project(cam), on = p > 0.94 && Math.abs(v.x) < 0.96 && Math.abs(v.y) < 0.9; m.e.style.opacity = on ? 1 : 0; if (on) m.e.style.transform = `translate(${(v.x + 1) / 2 * holder.clientWidth}px,${(1 - v.y) / 2 * holder.clientHeight}px) translate(-50%,-50%)`; }
+    for (const m of marks) { const v = m.v.clone().project(cam), on = p > 0.94 && Math.abs(v.x) < 0.96 && Math.abs(v.y) < 0.9; m.e.style.opacity = on ? 1 : 0; if (on) { const W = holder.clientWidth, H = holder.clientHeight, w = m.e.offsetWidth, h = m.e.offsetHeight, x = Math.min(W - w - 8, Math.max(8, (v.x + 1) / 2 * W - w / 2)), y = Math.min(H - h - 8, Math.max(8, (1 - v.y) / 2 * H - h / 2)); m.e.style.transform = `translate(${x}px,${y}px)`; } } // a label stays whole inside the block (24.12: «Высота яруса 2 м» was cut at the right edge)
     if (!calm) requestAnimationFrame(tick);
   }
   // Shaders compile and buffers upload before the first visible frame: compiled in the background where the GPU allows it,

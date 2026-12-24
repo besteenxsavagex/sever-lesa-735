@@ -4,7 +4,7 @@ var __cxFix=function(d){(function w(o){for(var k in o){var v=o[k];if(typeof v===
 var __cxText=function(b){var f=function(n){return Math.round(n).toLocaleString("ru-RU")+" ₽"},L=[],sum=0,ask=0;
 (b.items||[]).forEach(function(i){var s=(i.price||0)*i.qty;sum+=s;if(!i.price)ask++;L.push("• "+i.name+" — "+i.qty+" "+(i.unit||"шт")+(i.price?" × "+f(i.price)+" = "+f(s):" (цена по запросу)"))});
 var t=["Заявка с сайта"];if(L.length){t.push("Состав:");t.push.apply(t,L);if(sum)t.push("Итого ≈ "+f(sum)+(ask?" + "+ask+" поз. по запросу":"")+", без доставки");else if(ask)t.push("Цены по запросу")}
-if(b.product_name)t.push("Товар: "+b.product_name+(b.qty?", "+b.qty+" шт":""));if(b.calc)t.push("Расчёт: "+b.calc);if(b.comment)t.push("Комментарий: "+b.comment);
+if(b.product_name)t.push("Товар: "+b.product_name+(b.qty?", "+b.qty+" шт":""));if(b.calc)t.push(/^Расчёт:/.test(b.calc)?b.calc:"Расчёт: "+b.calc);if(b.comment)t.push("Комментарий: "+b.comment);
 var N={name:"Имя",company:"Компания",city:"Город",phone:"Телефон",email:"Почта"};for(var k in N)if(b[k])t.push(N[k]+": "+b[k]);return t.join("\n")};
 var __cxT0=Date.now();var __cxPost=function(u,o){var b={};try{b=JSON.parse(o&&o.body||"{}")}catch(e){}b.t=Date.now()-__cxT0;if(window.CX_ORDER_URL)return fetch(window.CX_ORDER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
 var txt=__cxText(b);window.__cxOrder=txt;var fm=document.querySelector('form[data-form="'+b.type+'"]'),box=fm&&fm.parentNode.querySelector(".cx-order");
