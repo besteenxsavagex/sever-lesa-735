@@ -38,6 +38,36 @@ input[type=checkbox]:checked{transform:scale(1.12)}
 :is(button[type=submit],input[type=submit]):active{transform:translateY(0) scale(.98)}
 .cx-law{max-width:760px}.cx-law h2{margin:1.8em 0 .5em}.cx-law p{line-height:1.65}.cx-law-date{opacity:.65;font-size:.92em}
 @media (prefers-reduced-motion:reduce){:is(input,textarea,select,button,label){transition:none!important}}
+/* motion: owner 24.12 «0 анимаций… уровня Awwwards». Every hover and press is eased, nothing jumps; clonemotion.js adds ripple, reveal, progress */
+:root{--cx-acc:var(--accent,var(--brand,#e96200));--cx-ease:cubic-bezier(.2,.8,.2,1)}
+:is(a,button,.btn,[role=button],summary,label):not(#cx_){transition:color .35s var(--cx-ease),background-color .4s var(--cx-ease),border-color .4s var(--cx-ease),box-shadow .45s var(--cx-ease),transform .45s var(--cx-ease),opacity .35s,filter .35s,background-size .45s var(--cx-ease)}
+:is(button,.btn,[role=button],a[class*=btn]):not(#cx_):hover{transform:translateY(-2px);box-shadow:0 14px 28px -16px color-mix(in srgb,var(--cx-acc) 70%,#000)}
+:is(button,.btn,[role=button],a[class*=btn]):not(#cx_):active{transform:translateY(0) scale(.97);transition-duration:.12s}
+.cx-has-ripple{overflow:hidden;isolation:isolate}
+.cx-ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.22;transform:scale(0);animation:cx-ripple .65s var(--cx-ease) forwards;pointer-events:none;z-index:-1}
+@keyframes cx-ripple{to{transform:scale(1);opacity:0}}
+header nav a:not([class*=btn]),.nav a:not([class*=btn]),.menu a:not([class*=btn]),footer a:not([class*=btn]),.foot a:not([class*=btn]){background:linear-gradient(currentColor,currentColor) 50% 100%/0 1.5px no-repeat;padding-bottom:2px}
+:is(header nav a,.nav a,.menu a,footer a,.foot a):not([class*=btn]):not(#cx_):hover{background-size:100% 1.5px;color:var(--cx-acc)}
+a[href^="tel:"]:not([class*=btn]):not(#cx_):hover{color:var(--cx-acc);letter-spacing:.02em}
+a[href^="tel:"]:not([class*=btn]):hover svg,a[href^="tel:"]:not([class*=btn]):hover img{animation:cx-ring .6s var(--cx-ease)}
+@keyframes cx-ring{20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(4deg)}}
+:is(.logo,.brand,header a[href$="index.html"]:has(img,svg)) :is(img,svg){transition:transform .6s cubic-bezier(.3,1.6,.5,1),filter .4s}
+:is(.logo,.brand,header a[href$="index.html"]:has(img,svg)):hover :is(img,svg){transform:rotate(-6deg) scale(1.07);filter:drop-shadow(0 6px 12px color-mix(in srgb,var(--cx-acc) 40%,transparent))}
+:is(.logo,.brand):not(#cx_):hover{color:var(--cx-acc)}
+:is(.pcard,.card,.cat-card,.ccard):not(#cx_){border-radius:18px;transition:transform .5s var(--cx-ease),box-shadow .5s var(--cx-ease),border-color .4s}
+:is(.pcard,.card,.cat-card,.ccard):not(#cx_):hover{transform:translateY(-6px);box-shadow:0 26px 50px -28px rgba(15,18,24,.45);border-color:color-mix(in srgb,var(--cx-acc) 35%,transparent)}
+:is(.pcard,.card,.cat-card,.ccard) :is(.pimg,figure){overflow:hidden;border-radius:14px}
+:is(.pcard,.card,.cat-card,.ccard) img{transition:transform .8s var(--cx-ease)}
+:is(.pcard,.card,.cat-card,.ccard):hover img{transform:scale(1.06)}
+details>summary{cursor:pointer}details[open]>summary~*{animation:cx-open .45s var(--cx-ease)}
+@keyframes cx-open{from{opacity:0;transform:translateY(-6px)}}
+.cx-rv{opacity:0;transform:translateY(28px)}
+.cx-rv.cx-in{opacity:1;transform:none;transition:opacity .9s var(--cx-ease) var(--cx-d,0ms),transform .9s var(--cx-ease) var(--cx-d,0ms)}
+.cx-progress{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--cx-acc);transform:scaleX(0);transform-origin:left;z-index:99999;pointer-events:none}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:cx-out .28s ease both}::view-transition-new(root){animation:cx-in .45s var(--cx-ease) both}
+@keyframes cx-out{to{opacity:0;transform:translateY(-8px)}}@keyframes cx-in{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.cx-rv{opacity:1;transform:none}*{animation:none!important}}
 
 /* designer */
 .catalog-card, .step-card, .form-card{border-radius: 12px;
