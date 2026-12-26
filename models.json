@@ -20,9 +20,7 @@
   "Рамные леса ЛРСП-100, комплект",
   "Стойка хомутовых лесов 4 м",
   "Ригель хомутовых лесов 2 м",
-  "Настил стальной оцинкованный",
-  "Винт стяжной 15/17 мм, 1 м",
-  "Унивилка"
+  "Винт стяжной 15/17 мм, 1 м"
  ],
  "refused": {
   "Ригель клиновых лесов 1 м": "7ed2f2e1:цвет бледнее: 0.77 против 0.86",
@@ -45,8 +43,6 @@
  "own3d": {
   "Стойка хомутовых лесов 4 м": "Z:\\korsano\\app\\data\\files\\model-735-lh-stoyka-4\\shot.png",
   "Ригель хомутовых лесов 2 м": "Z:\\korsano\\app\\data\\files\\model-735-lh-rigel-2\\shot.png",
-  "Настил стальной оцинкованный": "Z:\\korsano\\app\\data\\files\\model-735-nastil-stal\\shot.png",
-  "Винт стяжной 15/17 мм, 1 м": "Z:\\korsano\\app\\data\\files\\model-735-vint-15\\shot.png",
-  "Унивилка": "Z:\\korsano\\app\\data\\files\\model-735-unvilka\\shot.png"
+  "Винт стяжной 15/17 мм, 1 м": "Z:\\korsano\\app\\data\\files\\model-735-vint-15\\shot.png"
  }
 }

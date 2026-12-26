@@ -79,8 +79,8 @@
    "seconds": 244
   },
   "nastil-stal": {
-   "ok": true,
-   "why": "",
+   "ok": false,
+   "why": "прорезей почти не видно, борта и торцы не как у настила лесов",
    "tries": 1,
    "seconds": 252
   },
@@ -139,12 +139,31 @@
    "seconds": 416
   },
   "unvilka": {
-   "ok": true,
-   "why": "",
+   "ok": false,
+   "why": "на снимке восемь стоек вместо четырёх",
    "tries": 1,
    "seconds": 189
+  },
+  "vp-2t": {
+   "ok": false,
+   "why": "post (стойка ограждения): 1 шт вместо 8; post (стойка ограждения): длинная сторона 4000 мм вместо 1000; toprail (верхний поручень ограждения): 1 шт вместо 3; midrail (средний горизонталь ограждения): 1 шт вместо 3; toeboard (бортинок (отбортовка настила)): 1 шт вместо 3; liftinglug (строповочная проушина): 1 шт вместо 4; liftinglug (строповочная проушина): длинная сторона 4002 мм вместо 80",
+   "tries": 1,
+   "seconds": 341
+  },
+  "vp-3t": {
+   "ok": false,
+   "why": "модель не получилась: Error: пустая модель или неверные координаты\n    at eval (eval at evaluate (:370:30), <anonymous>:11:77)\n    at eval (eval at evaluate (:370:30), <anonymous>:43:7)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:370:30)\n    at UtilityScript.<anonymous> (<an",
+   "tries": 1,
+   "seconds": 344
+  },
+  "vp-zakaz": {
+   "ok": false,
+   "why": "модель не получилась: Error: пустая модель или неверные координаты\n    at eval (eval at evaluate (:370:30), <anonymous>:11:77)\n    at eval (eval at evaluate (:370:30), <anonymous>:43:7)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:370:30)\n    at UtilityScript.<anonymous> (<an",
+   "tries": 1,
+   "seconds": 393
   }
  },
  "unpublished": 3,
- "live": "https://besteenxsavagex.github.io/sever-lesa-735/"
+ "live": "https://besteenxsavagex.github.io/sever-lesa-735/",
+ "told": "2026-12-26"
 }
